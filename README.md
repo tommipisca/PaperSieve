@@ -41,6 +41,23 @@ The app will be available at `http://127.0.0.1:5000`.
 
 On first run, a SQLite database is automatically created at `instance/papersieve.sqlite` (this folder is excluded from git).
 
+## Run with Docker
+
+The same setup in one command, with no virtual environment to manage (needs [Docker](https://docs.docker.com/get-docker/) with Compose):
+
+```bash
+docker compose up --build    # start on http://localhost:5000
+docker compose down -v       # stop, and delete the favorites database
+```
+
+The code under `app/` is mounted into the container, so edits reload the server without a rebuild; rebuild with `--build` only after changing `requirements.txt`. Favorites are stored in a Docker volume, separate from a local `instance/` folder.
+
+For a deployment, `docker build -t papersieve .` produces an image served by [gunicorn](https://gunicorn.org/) instead of Flask's development server. Give it a private `SECRET_KEY` (session cookies are signed with it) and a volume for the database:
+
+```bash
+docker run -d -p 5000:5000 -e SECRET_KEY=<a long random value> -v papersieve-data:/app/instance papersieve
+```
+
 ## Project structure
 
 ```

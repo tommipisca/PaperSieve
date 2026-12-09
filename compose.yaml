@@ -1,0 +1,23 @@
+# Development setup.
+#
+#   docker compose up --build    start the app on http://localhost:5000
+#   docker compose down -v       stop and delete the dev database
+#
+# The app's code is mounted from this folder, so edits reload the server
+# without rebuilding. Rebuild (--build) only after changing requirements.
+
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app:/app/app
+      - papersieve-data:/app/instance
+    # Flask's debug server, reachable from outside the container. Its
+    # reloader polls file modification times, so it also notices edits made
+    # on Windows/macOS through the bind mount.
+    command: ["flask", "--app", "run", "run", "--host", "0.0.0.0", "--port", "5000", "--debug"]
+
+volumes:
+  papersieve-data:
