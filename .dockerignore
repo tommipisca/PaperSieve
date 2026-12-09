@@ -1,0 +1,27 @@
+# Keep the build context to what the image needs.
+.git
+.gitignore
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+
+# Local database and secrets
+instance
+.env
+
+# Not part of the app
+test_arxiv.py
+
+# Editor and assistant files
+.vscode
+.idea
+.claude
+CLAUDE.md
+.mcp.json
+
+# Docker files themselves
+Dockerfile
+compose.yaml
+.dockerignore
