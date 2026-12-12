@@ -69,6 +69,20 @@ test.describe("when the daily limit is reached", () => {
   });
 });
 
+test("a busy OpenAlex is not blamed on the connection", async ({ page }) => {
+  let busy = true;
+  await mockOpenAlex(page, () =>
+    busy ? { status: 429, json: {}, headers: { "Retry-After": "15" } } : {},
+  );
+  await page.goto("?q=graph");
+  await expect(
+    message(page).getByText("OpenAlex is busy right now. Try again in a moment."),
+  ).toBeVisible();
+  busy = false;
+  await message(page).getByRole("button", { name: "Try again" }).click();
+  await expect(paperTitles(page)).toHaveCount(6);
+});
+
 test("a refused key can be removed", async ({ page }) => {
   await mockOpenAlex(page, (_, headers) => (headers.authorization ? { status: 401 } : {}));
   await page.addInitScript(() => {

@@ -68,6 +68,17 @@ test("letting go of a kept paper empties the tray until Undo", async ({ page }) 
   await expect(button(page, "Keep")).toHaveAttribute("aria-pressed", "true");
 });
 
+test("Undo restores a kept paper after a reload too", async ({ page }) => {
+  await mockOpenAlex(page);
+  await page.goto(`?q=${QUERY}`);
+  await button(page, "Keep").click();
+  await button(page, "Let go").click();
+  await page.reload();
+  await button(page, "Undo").click();
+  await expect(button(page, "Keep")).toHaveAttribute("aria-pressed", "true");
+  await expect(keptLink(page)).toHaveText("Kept 1");
+});
+
 test("decisions last across reloads and searches", async ({ page }) => {
   await mockOpenAlex(page);
   const second = "Attention Is All You Need In Speech Separation";

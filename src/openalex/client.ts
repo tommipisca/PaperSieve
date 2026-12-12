@@ -4,7 +4,7 @@ import type { Search } from "../search/search.ts";
 import { parseResponse, type SearchResult } from "./parse.ts";
 import { buildRequestUrl } from "./request.ts";
 
-export type FailureKind = "daily-limit" | "bad-key" | "unavailable";
+export type FailureKind = "daily-limit" | "bad-key" | "busy" | "unavailable";
 
 export class OpenAlexError extends Error {
   override readonly name = "OpenAlexError";
@@ -46,12 +46,17 @@ export function createClient({
 
     let response = await send(url, init);
     if (response.status === 429 && !(await isDailyLimit(response))) {
-      await wait(retryDelay(response), signal);
+      const delay = retryDelay(response);
+      if (delay > MAX_RETRY_WAIT_MS) throw new OpenAlexError("busy");
+      await wait(delay, signal);
       response = await send(url, init);
     }
-    if (response.status === 401) throw new OpenAlexError("bad-key");
-    if (response.status === 429 && (await isDailyLimit(response))) {
-      throw new OpenAlexError("daily-limit");
+    // OpenAlex answers 403 until a new key is activated by email.
+    if (response.status === 401 || (response.status === 403 && key)) {
+      throw new OpenAlexError("bad-key");
+    }
+    if (response.status === 429) {
+      throw new OpenAlexError((await isDailyLimit(response)) ? "daily-limit" : "busy");
     }
     if (!response.ok) throw new OpenAlexError("unavailable");
     return parseResponse(await response.json());
@@ -82,7 +87,7 @@ export function createClient({
   };
 }
 
-/** OpenAlex also answers 429 to requests that come too close together. */
+/** OpenAlex also answers 429 to anonymous searches while it is under heavy load. */
 async function isDailyLimit(response: Response): Promise<boolean> {
   if (response.headers.get("X-RateLimit-Remaining") === "0") return true;
   const body: unknown = await response
@@ -94,7 +99,7 @@ async function isDailyLimit(response: Response): Promise<boolean> {
 
 function retryDelay(response: Response): number {
   const seconds = Number(response.headers.get("Retry-After") ?? 1);
-  return Number.isFinite(seconds) ? Math.min(seconds * 1000, MAX_RETRY_WAIT_MS) : 1000;
+  return Number.isFinite(seconds) ? seconds * 1000 : 1000;
 }
 
 function wait(ms: number, signal: AbortSignal): Promise<void> {

@@ -88,6 +88,35 @@ describe("letting go", () => {
     expect(openTab().sieve.kept()).toEqual([three, two, one]);
   });
 
+  it("can be undone after a reload or from another tab", () => {
+    const { sieve } = openTab();
+    for (const each of [one, two, three]) sieve.keep(each);
+    sieve.letGo(two.arxivId);
+
+    const later = openTab().sieve;
+    later.undoLetGo(two.arxivId);
+    expect(later.kept()).toEqual([three, two, one]);
+  });
+
+  it("forgets the old place once the paper is kept or restored", () => {
+    const { sieve } = openTab();
+    sieve.keep(one);
+    sieve.letGo(one.arxivId);
+    sieve.undoLetGo(one.arxivId);
+    sieve.remove(one.arxivId);
+    sieve.letGo(one.arxivId);
+    sieve.undoLetGo(one.arxivId);
+    expect(sieve.verdict(one.arxivId)).toBe("unjudged");
+  });
+
+  it("reads data saved without old places", () => {
+    localStorage.setItem(KEY, JSON.stringify({ version: 1, kept: [], letGo: [one.arxivId] }));
+    const { sieve } = openTab();
+    expect(sieve.verdict(one.arxivId)).toBe("let-go");
+    sieve.undoLetGo(one.arxivId);
+    expect(sieve.verdict(one.arxivId)).toBe("unjudged");
+  });
+
   it("is replaced by keeping the paper", () => {
     const { sieve } = openTab();
     sieve.letGo(one.arxivId);

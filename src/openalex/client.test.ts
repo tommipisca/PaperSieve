@@ -130,6 +130,17 @@ describe("failures", () => {
     await expect(setup([reply]).run()).rejects.toMatchObject({ name: "OpenAlexError", kind });
   });
 
+  it("treats a key that is not active yet as refused", async () => {
+    const { run } = setup([status(403)], { apiKey: () => "test-key" });
+    await expect(run()).rejects.toMatchObject({ kind: "bad-key" });
+  });
+
+  it("says that OpenAlex is busy at once when the wait it asks for is long", async () => {
+    const { requests, run } = setup([status(429, {}, { "Retry-After": "15" }), ok]);
+    await expect(run()).rejects.toMatchObject({ kind: "busy" });
+    expect(requests).toHaveLength(1);
+  });
+
   it("waits and tries once more when asked to slow down", async () => {
     vi.useFakeTimers();
     const { requests, run } = setup([status(429, {}, { "Retry-After": "2" }), ok]);
@@ -140,10 +151,10 @@ describe("failures", () => {
     expect((await result).papers).toHaveLength(6);
   });
 
-  it("gives up after one retry, and never waits more than five seconds", async () => {
+  it("gives up after one retry", async () => {
     vi.useFakeTimers();
-    const { requests, run } = setup([status(429, {}, { "Retry-After": "3600" })]);
-    const result = expect(run()).rejects.toMatchObject({ kind: "unavailable" });
+    const { requests, run } = setup([status(429, {}, { "Retry-After": "5" })]);
+    const result = expect(run()).rejects.toMatchObject({ kind: "busy" });
     await vi.advanceTimersByTimeAsync(5000);
     await result;
     expect(requests).toHaveLength(2);

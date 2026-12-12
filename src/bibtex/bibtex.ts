@@ -78,8 +78,8 @@ const REPLACEMENTS: Record<string, string> = {
 };
 
 function escapeProse(text: string): string {
-  // The first alternative skips commands and characters that are already escaped.
-  return text.replace(/\\[a-zA-Z&%$#_{}]|[\\&%$#_~^]/g, (match) =>
+  // The first alternative skips commands, accents and characters that are already escaped.
+  return text.replace(/\\[a-zA-Z&%$#_{}"'`^~=.]|[\\&%$#_~^]/g, (match) =>
     match.length > 1 ? match : (REPLACEMENTS[match] ?? `\\${match}`),
   );
 }

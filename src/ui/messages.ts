@@ -33,12 +33,23 @@ export function failure(kind: FailureKind, context: FailureContext): HTMLElement
         "OpenAlex didn't accept your key. Check it or remove it.",
         createKeyForm(context.onKeyChange),
       );
-    case "unavailable": {
-      const retry = h("button", { type: "button" }, "Try again");
-      retry.addEventListener("click", context.onRetry);
-      return createMessage("Couldn't reach OpenAlex. Check your connection and try again.", retry);
-    }
+    case "busy":
+      return createMessage(
+        "OpenAlex is busy right now. Try again in a moment.",
+        createRetryButton(context.onRetry),
+      );
+    case "unavailable":
+      return createMessage(
+        "Couldn't reach OpenAlex. Check your connection and try again.",
+        createRetryButton(context.onRetry),
+      );
   }
+}
+
+function createRetryButton(onRetry: () => void): HTMLButtonElement {
+  const button = h("button", { type: "button" }, "Try again");
+  button.addEventListener("click", onRetry);
+  return button;
 }
 
 /** Offers the export right there, because these papers exist only on this page. */

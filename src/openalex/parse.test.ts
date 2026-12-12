@@ -84,6 +84,14 @@ describe("parseResponse", () => {
     ["H<sub>2</sub>O\n  and  <jats:italic>x</jats:italic>", "H2O and x"],
     ["Caf&#233; &#xe9;", "Café é"],
     ["literal &amp;lt;i&amp;gt;", "literal &lt;i&gt;"],
+    ["&lt;i&gt;E. coli&lt;/i&gt; in 1 &lt; 2", "E. coli in 1 < 2"],
+    [
+      'Search for <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mi>B</mml:mi><mml:mo>→</mml:mo><mml:mi>K</mml:mi></mml:math> decays',
+      "Search for B→K decays",
+    ],
+    ["<inline-formula><tex-math>$x$</tex-math></inline-formula> <span class='a'>y</span>", "$x$ y"],
+    ["One<br/>two&nbsp;three&apos;s", "One two three's"],
+    ["<p>First.</p><p>Second</p>", "First. Second"],
   ])("cleans the title %j", (title, clean) => {
     expect(parse(work({ title }))[0]?.title).toBe(clean);
   });

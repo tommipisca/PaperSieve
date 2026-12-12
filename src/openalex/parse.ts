@@ -85,9 +85,18 @@ function rebuildAbstract(index: unknown): string | null {
   return cleanText(words.filter(Boolean).join(" ")) || null;
 }
 
-const MARKUP = /<\/?(?:i|b|em|strong|sub|sup|scp|p|jats:[a-z-]+)(?:\s[^<>]*)?\/?>/gi;
-const ENTITY = /&(?:(amp|lt|gt|quot)|#(\d{1,7})|#x([\da-f]{1,6}));/gi;
-const NAMED_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"' };
+const LINE_BREAK = /<\/?(?:br|p|jats:p|jats:title)(?:\s[^<>]*)?\/?>/gi;
+const MARKUP =
+  /<\/?(?:i|b|u|em|strong|sub|sup|scp|span|math|inline-formula|tex-math|(?:jats|mml):[a-z-]+)(?:\s[^<>]*)?\/?>/gi;
+const ENTITY = /&(?:(amp|lt|gt|quot|apos|nbsp)|#(\d{1,7})|#x([\da-f]{1,6}));/gi;
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+};
 
 /**
  * Removes the markup publishers leave in titles and abstracts. Only known tags
@@ -95,15 +104,22 @@ const NAMED_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quo
  */
 function cleanText(value: unknown): string {
   if (typeof value !== "string") return "";
-  return value
-    .replace(MARKUP, "")
-    .replace(ENTITY, (entity, name?: string, decimal?: string, hex?: string) => {
-      if (name) return NAMED_ENTITIES[name.toLowerCase()] ?? entity;
-      const codePoint = decimal ? Number(decimal) : parseInt(hex ?? "", 16);
-      return codePoint > 0 && codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : entity;
-    })
+  // Twice, because some publishers escape their tags.
+  return removeMarkup(decodeEntities(removeMarkup(value)))
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function removeMarkup(text: string): string {
+  return text.replace(LINE_BREAK, " ").replace(MARKUP, "");
+}
+
+function decodeEntities(text: string): string {
+  return text.replace(ENTITY, (entity, name?: string, decimal?: string, hex?: string) => {
+    if (name) return NAMED_ENTITIES[name.toLowerCase()] ?? entity;
+    const codePoint = decimal ? Number(decimal) : parseInt(hex ?? "", 16);
+    return codePoint > 0 && codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : entity;
+  });
 }
 
 function asArray(value: unknown): unknown[] {

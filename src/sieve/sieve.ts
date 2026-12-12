@@ -28,6 +28,8 @@ interface State {
   /** Sorted by keptAt, latest first. */
   kept: KeptEntry[];
   letGo: Set<string>;
+  /** Papers that were kept when they were let go, so that undo can restore them. */
+  displaced: Map<string, KeptEntry>;
 }
 
 const STORAGE_KEY = "papersieve:sieve";
@@ -39,8 +41,6 @@ export function createSieve(
   now: () => number = Date.now,
 ): Sieve {
   const listeners = new Set<() => void>();
-  /** Papers that were kept when they were let go, so that undo can restore them. */
-  const displaced = new Map<string, KeptEntry>();
   let saving = storage !== null;
   let state = load();
 
@@ -66,7 +66,12 @@ export function createSieve(
   function save(): boolean {
     if (!storage) return false;
     try {
-      const stored = { version: VERSION, kept: state.kept, letGo: [...state.letGo] };
+      const stored = {
+        version: VERSION,
+        kept: state.kept,
+        letGo: [...state.letGo],
+        displaced: [...state.displaced.values()],
+      };
       storage.setItem(STORAGE_KEY, JSON.stringify(stored));
       return true;
     } catch {
@@ -106,6 +111,7 @@ export function createSieve(
     keep(paper) {
       change((state) => {
         state.letGo.delete(paper.arxivId);
+        state.displaced.delete(paper.arxivId);
         if (findKept(state, paper.arxivId)) return;
         // Always later than the newest entry, even if the clock was set back.
         const keptAt = Math.max(now(), (state.kept[0]?.keptAt ?? 0) + 1);
@@ -122,8 +128,7 @@ export function createSieve(
     letGo(arxivId) {
       change((state) => {
         const entry = findKept(state, arxivId);
-        if (entry) displaced.set(arxivId, entry);
-        else displaced.delete(arxivId);
+        if (entry) state.displaced.set(arxivId, entry);
         removeKept(state, arxivId);
         state.letGo.add(arxivId);
       });
@@ -132,8 +137,8 @@ export function createSieve(
     undoLetGo(arxivId) {
       change((state) => {
         state.letGo.delete(arxivId);
-        const entry = displaced.get(arxivId);
-        displaced.delete(arxivId);
+        const entry = state.displaced.get(arxivId);
+        state.displaced.delete(arxivId);
         if (entry && !findKept(state, arxivId)) insertKept(state, entry);
       });
     },
@@ -150,7 +155,7 @@ export function createSieve(
 }
 
 function emptyState(): State {
-  return { kept: [], letGo: new Set() };
+  return { kept: [], letGo: new Set(), displaced: new Map() };
 }
 
 function findKept(state: State, arxivId: string): KeptEntry | undefined {
@@ -174,11 +179,16 @@ function parseState(text: string): State | null {
     return null;
   }
   if (!isRecord(stored) || stored.version !== VERSION) return null;
-  const { kept, letGo } = stored;
+  const { kept, letGo, displaced } = stored;
   if (!Array.isArray(kept) || !Array.isArray(letGo)) return null;
   return {
     kept: kept.filter(isKeptEntry).sort((a, b) => b.keptAt - a.keptAt),
     letGo: new Set(letGo.filter(isArxivId)),
+    displaced: new Map(
+      (Array.isArray(displaced) ? displaced : [])
+        .filter(isKeptEntry)
+        .map((entry) => [entry.paper.arxivId, entry]),
+    ),
   };
 }
 

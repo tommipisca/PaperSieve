@@ -233,6 +233,7 @@ can be bookmarked and shared, and Back works.
 | No results | "No papers match this search. Try fewer words or another field." |
 | Daily limit reached | "You've used today's free searches. They reset at 01:00." in local time, with a link to search on arXiv and a field for a personal OpenAlex key |
 | Personal key refused (added, **call**) | "OpenAlex didn't accept your key. Check it or remove it." with the key field |
+| OpenAlex under load (added, **call**) | "OpenAlex is busy right now. Try again in a moment." with a Try again button |
 | Offline or server error | "Couldn't reach OpenAlex. Check your connection and try again." with a Try again button |
 | Storage blocked or full | "This browser isn't saving your kept papers. Export them before you leave." |
 | JavaScript off | A `<noscript>` message with a link to arXiv's own search |
