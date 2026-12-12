@@ -429,3 +429,71 @@ search {
 .water button:not(.go) {
   border-color: var(--on-water);
 }
+
+/* Messages and the personal key */
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-inline-size: 42rem;
+}
+
+.message-lead {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.message-lead:focus {
+  outline: none;
+}
+
+.key-form {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+}
+
+.key-form label {
+  font-weight: 650;
+}
+
+.key-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-block: 0.3rem 0.4rem;
+}
+
+.key-row input {
+  flex: 1;
+}
+
+.hint {
+  color: var(--silt);
+  font-size: 0.875rem;
+}
+
+footer details {
+  margin-block-start: 0.5rem;
+}
+
+footer summary {
+  inline-size: fit-content;
+  padding-block: 0.15rem;
+  cursor: pointer;
+}
+
+footer .key-form {
+  margin-block-start: 0.75rem;
+  color: var(--ink);
+}
+
+.not-saving {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}

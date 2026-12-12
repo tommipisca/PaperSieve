@@ -1,5 +1,5 @@
 import { readApiKey } from "../openalex/api-key.ts";
-import { createClient } from "../openalex/client.ts";
+import { createClient, OpenAlexError } from "../openalex/client.ts";
 import { FIELDS } from "../openalex/fields.ts";
 import type { SearchResult } from "../openalex/parse.ts";
 import {
@@ -19,6 +19,8 @@ import { h, need } from "./dom.ts";
 import { formatCount } from "./format.ts";
 import { createJudgedList } from "./judged-list.ts";
 import { renderKeptCount, renderTray } from "./kept-tray.ts";
+import { createKeyForm } from "./key-form.ts";
+import { failure, noResults, notSaving } from "./messages.ts";
 import { renderEmptyStrip, renderProgress, renderStrip } from "./sieve-strip.ts";
 
 const PROGRESS_DELAY_MS = 400;
@@ -32,6 +34,9 @@ const relevanceOption = need("option[value='relevance']", HTMLOptionElement, sor
 const searchError = need("#search-error", HTMLElement);
 const strip = need("#strip", HTMLElement);
 const tray = need("#tray", HTMLElement);
+const storageWarning = need("#storage-warning", HTMLElement);
+const keySettings = need("#key-settings", HTMLDetailsElement);
+const message = need("#message", HTMLElement);
 const results = need("#results", HTMLElement);
 const resultCount = need("#result-count", HTMLElement);
 const resultsNote = need("#results-note", HTMLElement);
@@ -60,6 +65,7 @@ async function show(search: Search, { moveFocus }: { moveFocus: boolean }): Prom
     document.title = "PaperSieve";
     changeView("home", signal, () => {
       results.hidden = true;
+      message.replaceChildren();
       renderEmptyStrip(strip, PAGE_SIZE);
     });
     return;
@@ -79,7 +85,12 @@ async function show(search: Search, { moveFocus }: { moveFocus: boolean }): Prom
     const result = await client.search(search, signal);
     // A cached answer arrives even when the search was replaced.
     if (signal.aborted) return;
+    if (result.papers.length === 0) {
+      showMessage(noResults(), signal, moveFocus);
+      return;
+    }
     changeView("results", signal, () => {
+      message.replaceChildren();
       renderResults(search, result);
       finishLoading();
       if (moveFocus) resultCount.focus();
@@ -87,11 +98,34 @@ async function show(search: Search, { moveFocus }: { moveFocus: boolean }): Prom
     announce(formatCount(result.total));
   } catch (error) {
     if (signal.aborted) return;
-    finishLoading();
-    throw error;
+    if (!(error instanceof OpenAlexError)) throw error;
+    const searchAgain = () => void show(search, { moveFocus: true });
+    const content = failure(error.kind, {
+      search,
+      now: new Date(),
+      onRetry: searchAgain,
+      onKeyChange: () => {
+        renderKeySettings();
+        searchAgain();
+      },
+    });
+    showMessage(content, signal, moveFocus);
   } finally {
     clearTimeout(progress);
   }
+}
+
+/** Takes the place of the results; the kept papers stay where they are. */
+function showMessage(content: HTMLElement, signal: AbortSignal, moveFocus: boolean): void {
+  const lead = need(".message-lead", HTMLElement, content);
+  changeView("results", signal, () => {
+    results.hidden = true;
+    judgedList.render([], "");
+    message.replaceChildren(content);
+    finishLoading();
+    if (moveFocus) lead.focus();
+  });
+  announce(lead.textContent);
 }
 
 function finishLoading(): void {
@@ -196,10 +230,30 @@ function renderVerdicts(): void {
   if (document.body.dataset.view === "results") renderStrip(strip, judgedList.verdicts());
   renderTray(tray, sieve.kept());
   renderKeptCount(sieve.kept().length);
+  renderStorageWarning();
+}
+
+function renderStorageWarning(): void {
+  const needed = !sieve.isSaving() && sieve.kept().length > 0;
+  if (!needed) storageWarning.replaceChildren();
+  else if (!storageWarning.hasChildNodes()) {
+    storageWarning.append(notSaving(() => sieve.kept()));
+  }
+}
+
+function renderKeySettings(): void {
+  keySettings.querySelector(".key-form")?.remove();
+  keySettings.append(
+    createKeyForm(() => {
+      // A failed search may work now; one that worked is left alone.
+      if (message.hasChildNodes()) void show(searchInAddress(), { moveFocus: true });
+    }),
+  );
 }
 
 sieve.subscribe(renderVerdicts);
 renderVerdicts();
+renderKeySettings();
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
