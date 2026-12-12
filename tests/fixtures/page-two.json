@@ -1,0 +1,3204 @@
+{
+ "meta": {
+  "count": 231021,
+  "db_response_time_ms": 523,
+  "page": 2,
+  "per_page": 6,
+  "groups_count": null,
+  "cost_usd": 0.001
+ },
+ "results": [
+  {
+   "title": "Attention Is All You Need for Chinese Word Segmentation",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5074561776",
+      "display_name": "Sufeng Duan"
+     },
+     "raw_author_name": "Sufeng Duan"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5036050911",
+      "display_name": "Hai Zhao"
+     },
+     "raw_author_name": "Hai Zhao"
+    }
+   ],
+   "abstract_inverted_index": {
+    "Taking": [
+     0
+    ],
+    "greedy": [
+     1,
+     50
+    ],
+    "decoding": [
+     2
+    ],
+    "algorithm": [
+     3
+    ],
+    "as": [
+     4
+    ],
+    "it": [
+     5
+    ],
+    "should": [
+     6
+    ],
+    "be,": [
+     7
+    ],
+    "this": [
+     8
+    ],
+    "work": [
+     9
+    ],
+    "focuses": [
+     10
+    ],
+    "on": [
+     11,
+     99
+    ],
+    "further": [
+     12
+    ],
+    "strengthening": [
+     13
+    ],
+    "the": [
+     14,
+     49,
+     61,
+     81,
+     110,
+     114
+    ],
+    "model": [
+     15,
+     35,
+     86,
+     96,
+     116
+    ],
+    "itself": [
+     16
+    ],
+    "for": [
+     17,
+     48,
+     56,
+     93
+    ],
+    "Chinese": [
+     18
+    ],
+    "word": [
+     19
+    ],
+    "segmentation": [
+     20,
+     51,
+     112
+    ],
+    "(CWS),": [
+     21
+    ],
+    "which": [
+     22,
+     60
+    ],
+    "results": [
+     23,
+     106
+    ],
+    "in": [
+     24,
+     59,
+     126
+    ],
+    "an": [
+     25,
+     38
+    ],
+    "even": [
+     26
+    ],
+    "more": [
+     27,
+     30
+    ],
+    "fast": [
+     28
+    ],
+    "and": [
+     29,
+     43,
+     75
+    ],
+    "accurate": [
+     31
+    ],
+    "CWS": [
+     32
+    ],
+    "model.": [
+     33
+    ],
+    "Our": [
+     34,
+     95
+    ],
+    "consists": [
+     36
+    ],
+    "of": [
+     37,
+     65,
+     128
+    ],
+    "attention": [
+     39,
+     78
+    ],
+    "only": [
+     40,
+     87
+    ],
+    "stacked": [
+     41
+    ],
+    "encoder": [
+     42,
+     62,
+     83
+    ],
+    "a": [
+     44,
+     66,
+     76
+    ],
+    "light": [
+     45
+    ],
+    "enough": [
+     46
+    ],
+    "decoder": [
+     47
+    ],
+    "plus": [
+     52
+    ],
+    "two": [
+     53
+    ],
+    "highway": [
+     54
+    ],
+    "connections": [
+     55
+    ],
+    "smoother": [
+     57
+    ],
+    "training,": [
+     58
+    ],
+    "is": [
+     63,
+     97
+    ],
+    "composed": [
+     64
+    ],
+    "newly": [
+     67
+    ],
+    "proposed": [
+     68,
+     115
+    ],
+    "Transformer": [
+     69
+    ],
+    "variant,": [
+     70
+    ],
+    "Gaussian-masked": [
+     71
+    ],
+    "Directional": [
+     72
+    ],
+    "(GD)": [
+     73
+    ],
+    "Transformer,": [
+     74
+    ],
+    "biaffine": [
+     77
+    ],
+    "scorer.": [
+     79
+    ],
+    "With": [
+     80
+    ],
+    "effective": [
+     82
+    ],
+    "design,": [
+     84
+    ],
+    "our": [
+     85
+    ],
+    "needs": [
+     88
+    ],
+    "to": [
+     89
+    ],
+    "take": [
+     90
+    ],
+    "unigram": [
+     91
+    ],
+    "features": [
+     92
+    ],
+    "scoring.": [
+     94
+    ],
+    "evaluated": [
+     98
+    ],
+    "SIGHAN": [
+     100
+    ],
+    "Bakeoff": [
+     101
+    ],
+    "benchmark": [
+     102
+    ],
+    "datasets.": [
+     103
+    ],
+    "The": [
+     104
+    ],
+    "experimental": [
+     105
+    ],
+    "show": [
+     107
+    ],
+    "that": [
+     108
+    ],
+    "with": [
+     109
+    ],
+    "highest": [
+     111
+    ],
+    "speed,": [
+     113
+    ],
+    "achieves": [
+     117
+    ],
+    "new": [
+     118
+    ],
+    "state-of-the-art": [
+     119
+    ],
+    "or": [
+     120
+    ],
+    "comparable": [
+     121
+    ],
+    "performance": [
+     122
+    ],
+    "against": [
+     123
+    ],
+    "strong": [
+     124
+    ],
+    "baselines": [
+     125
+    ],
+    "terms": [
+     127
+    ],
+    "strict": [
+     129
+    ],
+    "closed": [
+     130
+    ],
+    "test": [
+     131
+    ],
+    "setting.": [
+     132
+    ]
+   },
+   "cited_by_count": 31,
+   "locations": [
+    {
+     "id": "doi:10.18653/v1/2020.emnlp-main.317",
+     "doi": "https://doi.org/10.18653/v1/2020.emnlp-main.317",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2020.emnlp-main.317",
+     "pdf_url": "https://www.aclweb.org/anthology/2020.emnlp-main.317.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363608991",
+      "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+     "raw_type": "proceedings-article"
+    },
+    {
+     "id": "pmh:oai:arXiv.org:1910.14537",
+     "doi": "https://doi.org/10.48550/arxiv.1910.14537",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/1910.14537",
+     "pdf_url": "https://arxiv.org/pdf/1910.14537",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    }
+   ],
+   "is_retracted": false
+  },
+  {
+   "title": "Element-wise Attention Is All You Need",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5115860989",
+      "display_name": "Guoxin Feng"
+     },
+     "raw_author_name": "Feng, Guoxin"
+    }
+   ],
+   "abstract_inverted_index": {
+    "The": [
+     0,
+     22
+    ],
+    "self-attention": [
+     1
+    ],
+    "(SA)": [
+     2
+    ],
+    "mechanism": [
+     3
+    ],
+    "has": [
+     4,
+     127
+    ],
+    "demonstrated": [
+     5
+    ],
+    "superior": [
+     6
+    ],
+    "performance": [
+     7,
+     30,
+     66,
+     182,
+     191
+    ],
+    "across": [
+     8
+    ],
+    "various": [
+     9
+    ],
+    "domains,": [
+     10
+    ],
+    "yet": [
+     11
+    ],
+    "it": [
+     12,
+     162
+    ],
+    "suffers": [
+     13
+    ],
+    "from": [
+     14
+    ],
+    "substantial": [
+     15
+    ],
+    "complexity": [
+     16,
+     59,
+     110,
+     129,
+     173
+    ],
+    "during": [
+     17,
+     122,
+     160
+    ],
+    "both": [
+     18,
+     135,
+     196
+    ],
+    "training": [
+     19,
+     134
+    ],
+    "and": [
+     20,
+     37,
+     50,
+     73,
+     106,
+     137,
+     151,
+     189,
+     198
+    ],
+    "inference.": [
+     21
+    ],
+    "next-generation": [
+     23
+    ],
+    "architecture,": [
+     24
+    ],
+    "aiming": [
+     25
+    ],
+    "at": [
+     26
+    ],
+    "retaining": [
+     27
+    ],
+    "the": [
+     28,
+     92,
+     99,
+     108,
+     124,
+     143,
+     148,
+     154,
+     158,
+     177,
+     181
+    ],
+    "competitive": [
+     29
+    ],
+    "of": [
+     31,
+     75,
+     98,
+     130,
+     157,
+     174
+    ],
+    "SA": [
+     32,
+     194
+    ],
+    "while": [
+     33
+    ],
+    "achieving": [
+     34,
+     170
+    ],
+    "low-cost": [
+     35
+    ],
+    "inference": [
+     36,
+     172
+    ],
+    "efficient": [
+     38
+    ],
+    "long-sequence": [
+     39,
+     133
+    ],
+    "training,": [
+     40,
+     123
+    ],
+    "primarily": [
+     41
+    ],
+    "focuses": [
+     42
+    ],
+    "on": [
+     43
+    ],
+    "three": [
+     44
+    ],
+    "approaches:": [
+     45
+    ],
+    "linear": [
+     46,
+     48
+    ],
+    "attention,": [
+     47
+    ],
+    "RNNs,": [
+     49
+    ],
+    "state": [
+     51
+    ],
+    "space": [
+     52
+    ],
+    "models.": [
+     53
+    ],
+    "Although": [
+     54
+    ],
+    "these": [
+     55,
+     81,
+     187
+    ],
+    "approaches": [
+     56,
+     188
+    ],
+    "achieve": [
+     57
+    ],
+    "reduced": [
+     58
+    ],
+    "than": [
+     60
+    ],
+    "SA,": [
+     61
+    ],
+    "they": [
+     62
+    ],
+    "all": [
+     63
+    ],
+    "have": [
+     64
+    ],
+    "built-in": [
+     65
+    ],
+    "degradation": [
+     67,
+     183
+    ],
+    "factors,": [
+     68
+    ],
+    "such": [
+     69
+    ],
+    "as": [
+     70,
+     166
+    ],
+    "diminished": [
+     71
+    ],
+    "“spikiness”": [
+     72
+    ],
+    "compression": [
+     74
+    ],
+    "historical": [
+     76
+    ],
+    "information.": [
+     77
+    ],
+    "In": [
+     78
+    ],
+    "contrast": [
+     79
+    ],
+    "to": [
+     80,
+     103,
+     193
+    ],
+    "approaches,": [
+     82
+    ],
+    "we": [
+     83
+    ],
+    "propose": [
+     84
+    ],
+    "a": [
+     85,
+     114,
+     128,
+     171
+    ],
+    "novel": [
+     86
+    ],
+    "element-wise": [
+     87,
+     93,
+     125,
+     178
+    ],
+    "attention": [
+     88,
+     126,
+     179
+    ],
+    "mechanism,": [
+     89
+    ],
+    "which": [
+     90
+    ],
+    "uses": [
+     91
+    ],
+    "squared": [
+     94
+    ],
+    "Euclidean": [
+     95
+    ],
+    "distance,": [
+     96
+    ],
+    "instead": [
+     97
+    ],
+    "dot": [
+     100
+    ],
+    "product": [
+     101
+    ],
+    "operation,": [
+     102
+    ],
+    "compute": [
+     104
+    ],
+    "similarity": [
+     105
+    ],
+    "approximates": [
+     107
+    ],
+    "quadratic": [
+     109
+    ],
+    "term": [
+     111
+    ],
+    "$\\exp(q_{ic}k_{jc})$": [
+     112
+    ],
+    "with": [
+     113
+    ],
+    "Taylor": [
+     115
+    ],
+    "polynomial.": [
+     116
+    ],
+    "This": [
+     117
+    ],
+    "design": [
+     118
+    ],
+    "achieves": [
+     119,
+     190
+    ],
+    "remarkable": [
+     120
+    ],
+    "efficiency:": [
+     121
+    ],
+    "$\\mathcal{O}(tLD)$,": [
+     131
+    ],
+    "making": [
+     132
+    ],
+    "computationally": [
+     136
+    ],
+    "memory": [
+     138
+    ],
+    "efficient,": [
+     139
+    ],
+    "where": [
+     140
+    ],
+    "$L$": [
+     141
+    ],
+    "is": [
+     142,
+     147,
+     153
+    ],
+    "sequence": [
+     144
+    ],
+    "length,": [
+     145
+    ],
+    "$D$": [
+     146
+    ],
+    "feature": [
+     149
+    ],
+    "dimension,": [
+     150
+    ],
+    "$t$": [
+     152
+    ],
+    "highest": [
+     155
+    ],
+    "order": [
+     156
+    ],
+    "polynomial;": [
+     159
+    ],
+    "inference,": [
+     161
+    ],
+    "can": [
+     163
+    ],
+    "be": [
+     164
+    ],
+    "reformulated": [
+     165
+    ],
+    "recurrent": [
+     167
+    ],
+    "neural": [
+     168
+    ],
+    "networks,": [
+     169
+    ],
+    "$\\mathcal{O}(tD)$.": [
+     175
+    ],
+    "Furthermore,": [
+     176
+    ],
+    "circumvents": [
+     180
+    ],
+    "factors": [
+     184
+    ],
+    "present": [
+     185
+    ],
+    "in": [
+     186,
+     195
+    ],
+    "comparable": [
+     192
+    ],
+    "causal": [
+     197
+    ],
+    "non-causal": [
+     199
+    ],
+    "forms.": [
+     200
+    ]
+   },
+   "cited_by_count": 4,
+   "locations": [
+    {
+     "id": "pmh:oai:arXiv.org:2501.05730",
+     "doi": "https://doi.org/10.48550/arxiv.2501.05730",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2501.05730",
+     "pdf_url": "https://arxiv.org/pdf/2501.05730",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    }
+   ],
+   "is_retracted": false
+  },
+  {
+   "title": "Some Attention is All You Need for Retrieval",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5120425572",
+      "display_name": "Felix Michalak"
+     },
+     "raw_author_name": "Michalak, Felix"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5007677718",
+      "display_name": "Steven Abreu"
+     },
+     "raw_author_name": "Abreu, Steven"
+    }
+   ],
+   "abstract_inverted_index": {
+    "We": [
+     0,
+     61
+    ],
+    "demonstrate": [
+     1
+    ],
+    "complete": [
+     2
+    ],
+    "functional": [
+     3,
+     87
+    ],
+    "segregation": [
+     4
+    ],
+    "in": [
+     5,
+     93
+    ],
+    "hybrid": [
+     6,
+     94
+    ],
+    "SSM-Transformer": [
+     7
+    ],
+    "architectures:": [
+     8
+    ],
+    "retrieval": [
+     9,
+     23,
+     48,
+     59
+    ],
+    "depends": [
+     10
+    ],
+    "exclusively": [
+     11
+    ],
+    "on": [
+     12
+    ],
+    "self-attention": [
+     13,
+     55
+    ],
+    "layers.": [
+     14
+    ],
+    "Across": [
+     15
+    ],
+    "RecurrentGemma-2B/9B": [
+     16
+    ],
+    "and": [
+     17,
+     75,
+     96,
+     114
+    ],
+    "Jamba-Mini-1.6,": [
+     18
+    ],
+    "attention": [
+     19,
+     40
+    ],
+    "ablation": [
+     20
+    ],
+    "causes": [
+     21
+    ],
+    "catastrophic": [
+     22
+    ],
+    "failure": [
+     24
+    ],
+    "(0%": [
+     25
+    ],
+    "accuracy),": [
+     26
+    ],
+    "while": [
+     27,
+     49
+    ],
+    "SSM": [
+     28
+    ],
+    "layers": [
+     29
+    ],
+    "show": [
+     30
+    ],
+    "no": [
+     31
+    ],
+    "compensatory": [
+     32
+    ],
+    "mechanisms": [
+     33
+    ],
+    "even": [
+     34
+    ],
+    "with": [
+     35,
+     108
+    ],
+    "improved": [
+     36
+    ],
+    "prompting.": [
+     37
+    ],
+    "Conversely,": [
+     38
+    ],
+    "sparsifying": [
+     39
+    ],
+    "to": [
+     41
+    ],
+    "just": [
+     42
+    ],
+    "15%": [
+     43
+    ],
+    "of": [
+     44
+    ],
+    "heads": [
+     45
+    ],
+    "maintains": [
+     46
+    ],
+    "near-perfect": [
+     47
+    ],
+    "preserving": [
+     50
+    ],
+    "84%": [
+     51
+    ],
+    "MMLU": [
+     52
+    ],
+    "performance,": [
+     53
+    ],
+    "suggesting": [
+     54
+    ],
+    "specializes": [
+     56
+    ],
+    "primarily": [
+     57
+    ],
+    "for": [
+     58,
+     66,
+     111
+    ],
+    "tasks.": [
+     60
+    ],
+    "identify": [
+     62
+    ],
+    "precise": [
+     63
+    ],
+    "mechanistic": [
+     64
+    ],
+    "requirements": [
+     65
+    ],
+    "retrieval:": [
+     67
+    ],
+    "needle": [
+     68
+    ],
+    "tokens": [
+     69
+    ],
+    "must": [
+     70,
+     78
+    ],
+    "be": [
+     71,
+     79
+    ],
+    "exposed": [
+     72
+    ],
+    "during": [
+     73,
+     81
+    ],
+    "generation": [
+     74
+    ],
+    "sufficient": [
+     76
+    ],
+    "context": [
+     77
+    ],
+    "available": [
+     80
+    ],
+    "prefill": [
+     82
+    ],
+    "or": [
+     83
+    ],
+    "generation.": [
+     84
+    ],
+    "This": [
+     85
+    ],
+    "strict": [
+     86
+    ],
+    "specialization": [
+     88
+    ],
+    "challenges": [
+     89
+    ],
+    "assumptions": [
+     90
+    ],
+    "about": [
+     91
+    ],
+    "redundancy": [
+     92
+    ],
+    "architectures": [
+     95
+    ],
+    "suggests": [
+     97
+    ],
+    "these": [
+     98
+    ],
+    "models": [
+     99
+    ],
+    "operate": [
+     100
+    ],
+    "as": [
+     101
+    ],
+    "specialized": [
+     102
+    ],
+    "modules": [
+     103
+    ],
+    "rather": [
+     104
+    ],
+    "than": [
+     105
+    ],
+    "integrated": [
+     106
+    ],
+    "systems,": [
+     107
+    ],
+    "immediate": [
+     109
+    ],
+    "implications": [
+     110
+    ],
+    "architecture": [
+     112
+    ],
+    "optimization": [
+     113
+    ],
+    "interpretability.": [
+     115
+    ]
+   },
+   "cited_by_count": 4,
+   "locations": [
+    {
+     "id": "pmh:oai:arXiv.org:2510.19861",
+     "doi": "https://doi.org/10.48550/arxiv.2510.19861",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2510.19861",
+     "pdf_url": "https://arxiv.org/pdf/2510.19861",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    }
+   ],
+   "is_retracted": false
+  },
+  {
+   "title": "Attention is All You Need Until You Need Retention",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5030833825",
+      "display_name": "Murat Yaşlıoğlu"
+     },
+     "raw_author_name": "Yaslioglu, M. Murat"
+    }
+   ],
+   "abstract_inverted_index": {
+    "Pretrained": [
+     0
+    ],
+    "Transformers": [
+     1
+    ],
+    "keep": [
+     2,
+     62
+    ],
+    "what": [
+     3,
+     11,
+     45,
+     60
+    ],
+    "they": [
+     4,
+     12
+    ],
+    "learned": [
+     5
+    ],
+    "in": [
+     6
+    ],
+    "their": [
+     7
+    ],
+    "weights": [
+     8
+    ],
+    "and": [
+     9,
+     38,
+     78,
+     120,
+     140,
+     169,
+     190,
+     212,
+     259
+    ],
+    "lose": [
+     10
+    ],
+    "observe": [
+     13
+    ],
+    "once": [
+     14,
+     235
+    ],
+    "a": [
+     15,
+     25,
+     28,
+     32,
+     46,
+     64,
+     87,
+     125,
+     158,
+     185,
+     226,
+     243,
+     250,
+     260
+    ],
+    "session": [
+     16
+    ],
+    "ends.": [
+     17
+    ],
+    "The": [
+     18
+    ],
+    "first": [
+     19,
+     209
+    ],
+    "version": [
+     20,
+     210
+    ],
+    "of": [
+     21,
+     44,
+     90,
+     129,
+     145,
+     156,
+     198,
+     222
+    ],
+    "this": [
+     22,
+     56
+    ],
+    "paper": [
+     23
+    ],
+    "proposed": [
+     24
+    ],
+    "Retention": [
+     26
+    ],
+    "Layer,": [
+     27
+    ],
+    "persistent": [
+     29
+    ],
+    "memory": [
+     30,
+     102
+    ],
+    "that": [
+     31,
+     133,
+     149,
+     170
+    ],
+    "Transformer": [
+     33,
+     99
+    ],
+    "block": [
+     34
+    ],
+    "reads": [
+     35
+    ],
+    "with": [
+     36,
+     187,
+     242,
+     271
+    ],
+    "attention": [
+     37
+    ],
+    "writes": [
+     39
+    ],
+    "during": [
+     40
+    ],
+    "use.": [
+     41
+    ],
+    "Because": [
+     42
+    ],
+    "most": [
+     43
+    ],
+    "deployed": [
+     47
+    ],
+    "model": [
+     48
+    ],
+    "could": [
+     49
+    ],
+    "retain": [
+     50
+    ],
+    "is": [
+     51,
+     103
+    ],
+    "produced": [
+     52
+    ],
+    "by": [
+     53,
+     116,
+     124,
+     142
+    ],
+    "other": [
+     54
+    ],
+    "agents,": [
+     55
+    ],
+    "revision": [
+     57
+    ],
+    "treats": [
+     58
+    ],
+    "deciding": [
+     59
+    ],
+    "to": [
+     61,
+     69,
+     75,
+     83,
+     96,
+     200,
+     204
+    ],
+    "as": [
+     63,
+     257
+    ],
+    "social": [
+     65,
+     111
+    ],
+    "learning": [
+     66,
+     112
+    ],
+    "problem:": [
+     67
+    ],
+    "when": [
+     68,
+     100,
+     220
+    ],
+    "rely": [
+     70
+    ],
+    "on": [
+     71
+    ],
+    "observed": [
+     72,
+     118
+    ],
+    "behaviour,": [
+     73
+    ],
+    "whom": [
+     74
+    ],
+    "learn": [
+     76
+    ],
+    "from": [
+     77,
+     110
+    ],
+    "how": [
+     79
+    ],
+    "much": [
+     80
+    ],
+    "independent": [
+     81
+    ],
+    "agreement": [
+     82
+    ],
+    "require.": [
+     84
+    ],
+    "We": [
+     85,
+     105,
+     147,
+     269
+    ],
+    "give": [
+     86
+    ],
+    "corrected": [
+     88
+    ],
+    "specification": [
+     89
+    ],
+    "the": [
+     91,
+     97,
+     107,
+     143,
+     151,
+     154,
+     194,
+     207,
+     223
+    ],
+    "layer,": [
+     92
+    ],
+    "which": [
+     93
+    ],
+    "reduces": [
+     94
+    ],
+    "exactly": [
+     95
+    ],
+    "base": [
+     98
+    ],
+    "its": [
+     101
+    ],
+    "empty.": [
+     104
+    ],
+    "derive": [
+     106
+    ],
+    "memory's": [
+     108
+    ],
+    "lifecycle": [
+     109,
+     195
+    ],
+    "strategies:": [
+     113
+    ],
+    "encoding": [
+     114
+    ],
+    "gated": [
+     115
+    ],
+    "surprise,": [
+     117
+    ],
+    "outcomes": [
+     119,
+     144
+    ],
+    "earned": [
+     121
+    ],
+    "credibility;": [
+     122
+    ],
+    "consolidation": [
+     123,
+     172
+    ],
+    "credibility": [
+     126
+    ],
+    "weighted": [
+     127
+    ],
+    "quorum": [
+     128,
+     152
+    ],
+    "distinct,": [
+     130
+    ],
+    "recent": [
+     131
+    ],
+    "sources": [
+     132
+    ],
+    "must": [
+     134,
+     254
+    ],
+    "also": [
+     135
+    ],
+    "outweigh": [
+     136
+    ],
+    "every": [
+     137
+    ],
+    "rival": [
+     138
+    ],
+    "behaviour;": [
+     139
+    ],
+    "reconsolidation": [
+     141
+    ],
+    "reproduction.": [
+     146
+    ],
+    "prove": [
+     148
+    ],
+    "raising": [
+     150
+    ],
+    "lowers": [
+     153
+    ],
+    "risk": [
+     155
+    ],
+    "consolidating": [
+     157
+    ],
+    "coordinated": [
+     159
+    ],
+    "false": [
+     160
+    ],
+    "template": [
+     161
+    ],
+    "exponentially": [
+     162
+    ],
+    "while": [
+     163,
+     175
+    ],
+    "delaying": [
+     164
+    ],
+    "true": [
+     165
+    ],
+    "templates": [
+     166
+    ],
+    "only": [
+     167,
+     174
+    ],
+    "linearly,": [
+     168
+    ],
+    "relative": [
+     171
+    ],
+    "protects": [
+     173
+    ],
+    "credible": [
+     176
+    ],
+    "honest": [
+     177,
+     239
+    ],
+    "evidence": [
+     178,
+     237
+    ],
+    "arrives": [
+     179
+    ],
+    "faster": [
+     180
+    ],
+    "than": [
+     181
+    ],
+    "adversarial": [
+     182,
+     236
+    ],
+    "evidence.": [
+     183,
+     240
+    ],
+    "In": [
+     184
+    ],
+    "simulation": [
+     186
+    ],
+    "world": [
+     188
+    ],
+    "drift": [
+     189
+    ],
+    "three": [
+     191
+    ],
+    "memory-poisoning": [
+     192
+    ],
+    "attacks,": [
+     193
+    ],
+    "reached": [
+     196
+    ],
+    "accuracies": [
+     197
+    ],
+    "0.989": [
+     199
+    ],
+    "0.996,": [
+     201
+    ],
+    "against": [
+     202
+    ],
+    "0.62": [
+     203
+    ],
+    "0.63": [
+     205
+    ],
+    "for": [
+     206,
+     275
+    ],
+    "ungated": [
+     208
+    ],
+    "design,": [
+     211
+    ],
+    "kept": [
+     213,
+     265
+    ],
+    "attack": [
+     214
+    ],
+    "success": [
+     215
+    ],
+    "at": [
+     216
+    ],
+    "or": [
+     217
+    ],
+    "below": [
+     218
+    ],
+    "0.07": [
+     219
+    ],
+    "30%": [
+     221
+    ],
+    "observations": [
+     224
+    ],
+    "about": [
+     225
+    ],
+    "target": [
+     227
+    ],
+    "were": [
+     228
+    ],
+    "adversarial.": [
+     229
+    ],
+    "As": [
+     230
+    ],
+    "predicted,": [
+     231
+    ],
+    "it": [
+     232
+    ],
+    "amplified": [
+     233
+    ],
+    "attacks": [
+     234
+    ],
+    "outpaced": [
+     238
+    ],
+    "Experience": [
+     241
+    ],
+    "long": [
+     244
+    ],
+    "running": [
+     245
+    ],
+    "assistant": [
+     246
+    ],
+    "adds": [
+     247
+    ],
+    "two": [
+     248
+    ],
+    "rules:": [
+     249
+    ],
+    "model's": [
+     251
+    ],
+    "own": [
+     252
+    ],
+    "outputs": [
+     253
+    ],
+    "not": [
+     255
+    ],
+    "count": [
+     256
+    ],
+    "support,": [
+     258
+    ],
+    "user's": [
+     261
+    ],
+    "testimony": [
+     262
+    ],
+    "should": [
+     263
+    ],
+    "be": [
+     264
+    ],
+    "after": [
+     266
+    ],
+    "one": [
+     267
+    ],
+    "mention.": [
+     268
+    ],
+    "close": [
+     270
+    ],
+    "an": [
+     272
+    ],
+    "evaluation": [
+     273
+    ],
+    "protocol": [
+     274
+    ],
+    "language": [
+     276
+    ],
+    "models.": [
+     277
+    ]
+   },
+   "cited_by_count": 6,
+   "locations": [
+    {
+     "id": "pmh:oai:arXiv.org:2501.09166",
+     "doi": "https://doi.org/10.48550/arxiv.2501.09166",
+     "is_oa": true,
+     "landing_page_url": "https://arxiv.org/abs/2501.09166",
+     "pdf_url": "https://arxiv.org/pdf/2501.09166",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "cc-by-nc-sa",
+     "license_id": "https://openalex.org/licenses/cc-by-nc-sa",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    {
+     "id": "pmh:f620106d-8c4e-4147-bbcb-63f4f8b42299",
+     "doi": null,
+     "is_oa": false,
+     "landing_page_url": "https://avesis.istanbul.edu.tr/publication/details/f620106d-8c4e-4147-bbcb-63f4f8b42299/oai",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S7407155194",
+      "display_name": "Istanbul University - AVESIS",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I67581229",
+      "host_organization_name": "Istanbul University",
+      "host_organization_lineage": [
+       "https://openalex.org/I67581229"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "info:eu-repo/semantics/article"
+    }
+   ],
+   "is_retracted": false
+  },
+  {
+   "title": "Attention Is All You Need For Mixture-of-Depths Routing",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5006972405",
+      "display_name": "Advait Gadhikar"
+     },
+     "raw_author_name": "Gadhikar, Advait"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5069850014",
+      "display_name": "Souptik Kumar Majumdar"
+     },
+     "raw_author_name": "Majumdar, Souptik Kumar"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5113190715",
+      "display_name": "Niclas Popp"
+     },
+     "raw_author_name": "Popp, Niclas"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5033425475",
+      "display_name": "Piyapat Saranrittichai"
+     },
+     "raw_author_name": "Saranrittichai, Piyapat"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5017470419",
+      "display_name": "Martin Rapp"
+     },
+     "raw_author_name": "Rapp, Martin"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5011891980",
+      "display_name": "Lukas Schott"
+     },
+     "raw_author_name": "Schott, Lukas"
+    }
+   ],
+   "abstract_inverted_index": {
+    "Advancements": [
+     0
+    ],
+    "in": [
+     1,
+     16
+    ],
+    "deep": [
+     2
+    ],
+    "learning": [
+     3
+    ],
+    "are": [
+     4,
+     91
+    ],
+    "driven": [
+     5
+    ],
+    "by": [
+     6,
+     73
+    ],
+    "training": [
+     7,
+     141,
+     192
+    ],
+    "models": [
+     8,
+     28,
+     51,
+     61,
+     81
+    ],
+    "with": [
+     9,
+     52
+    ],
+    "increasingly": [
+     10
+    ],
+    "larger": [
+     11
+    ],
+    "numbers": [
+     12
+    ],
+    "of": [
+     13,
+     42,
+     49,
+     121,
+     164
+    ],
+    "parameters,": [
+     14
+    ],
+    "which": [
+     15,
+     68,
+     90
+    ],
+    "turn": [
+     17
+    ],
+    "heightens": [
+     18
+    ],
+    "the": [
+     19,
+     38,
+     43,
+     47,
+     88,
+     102,
+     117,
+     122,
+     129,
+     162,
+     165,
+     190
+    ],
+    "computational": [
+     20
+    ],
+    "demands.": [
+     21
+    ],
+    "To": [
+     22
+    ],
+    "address": [
+     23
+    ],
+    "this": [
+     24,
+     105
+    ],
+    "issue,": [
+     25
+    ],
+    "Mixture-of-Depths": [
+     26
+    ],
+    "(MoD)": [
+     27
+    ],
+    "have": [
+     29
+    ],
+    "been": [
+     30
+    ],
+    "proposed": [
+     31
+    ],
+    "to": [
+     32,
+     37,
+     66,
+     93,
+     101,
+     133,
+     173,
+     180,
+     195,
+     197
+    ],
+    "dynamically": [
+     33
+    ],
+    "assign": [
+     34
+    ],
+    "computations": [
+     35
+    ],
+    "only": [
+     36
+    ],
+    "most": [
+     39
+    ],
+    "relevant": [
+     40
+    ],
+    "parts": [
+     41
+    ],
+    "inputs,": [
+     44
+    ],
+    "thereby": [
+     45
+    ],
+    "enabling": [
+     46
+    ],
+    "deployment": [
+     48,
+     99
+    ],
+    "large-parameter": [
+     50
+    ],
+    "high": [
+     53
+    ],
+    "efficiency": [
+     54
+    ],
+    "during": [
+     55
+    ],
+    "inference": [
+     56
+    ],
+    "and": [
+     57,
+     95,
+     98,
+     149,
+     183
+    ],
+    "training.": [
+     58
+    ],
+    "These": [
+     59
+    ],
+    "MoD": [
+     60,
+     80,
+     166,
+     191
+    ],
+    "utilize": [
+     62
+    ],
+    "a": [
+     63,
+     74,
+     109
+    ],
+    "routing": [
+     64,
+     89,
+     112,
+     126,
+     182
+    ],
+    "mechanism": [
+     65,
+     113
+    ],
+    "determine": [
+     67
+    ],
+    "tokens": [
+     69
+    ],
+    "should": [
+     70
+    ],
+    "be": [
+     71,
+     151
+    ],
+    "processed": [
+     72
+    ],
+    "layer,": [
+     75
+    ],
+    "or": [
+     76
+    ],
+    "skipped.": [
+     77
+    ],
+    "However,": [
+     78
+    ],
+    "conventional": [
+     79
+    ],
+    "employ": [
+     82
+    ],
+    "additional": [
+     83,
+     146
+    ],
+    "network": [
+     84
+    ],
+    "layers": [
+     85
+    ],
+    "specifically": [
+     86
+    ],
+    "for": [
+     87,
+     125,
+     138
+    ],
+    "difficult": [
+     92
+    ],
+    "train,": [
+     94
+    ],
+    "add": [
+     96
+    ],
+    "complexity": [
+     97
+    ],
+    "overhead": [
+     100
+    ],
+    "model.": [
+     103,
+     167
+    ],
+    "In": [
+     104
+    ],
+    "paper,": [
+     106
+    ],
+    "we": [
+     107,
+     170
+    ],
+    "introduce": [
+     108
+    ],
+    "novel": [
+     110
+    ],
+    "attention-based": [
+     111
+    ],
+    "A-MoD": [
+     114,
+     136,
+     188
+    ],
+    "that": [
+     115
+    ],
+    "leverages": [
+     116
+    ],
+    "existing": [
+     118
+    ],
+    "attention": [
+     119
+    ],
+    "map": [
+     120
+    ],
+    "preceding": [
+     123
+    ],
+    "layer": [
+     124
+    ],
+    "decisions": [
+     127
+    ],
+    "within": [
+     128
+    ],
+    "current": [
+     130
+    ],
+    "layer.": [
+     131
+    ],
+    "Compared": [
+     132
+    ],
+    "standard": [
+     134,
+     181
+    ],
+    "routing,": [
+     135
+    ],
+    "allows": [
+     137
+    ],
+    "more": [
+     139
+    ],
+    "efficient": [
+     140
+    ],
+    "as": [
+     142
+    ],
+    "it": [
+     143,
+     159
+    ],
+    "introduces": [
+     144
+    ],
+    "no": [
+     145
+    ],
+    "trainable": [
+     147
+    ],
+    "parameters": [
+     148
+    ],
+    "can": [
+     150,
+     160
+    ],
+    "easily": [
+     152
+    ],
+    "adapted": [
+     153
+    ],
+    "from": [
+     154
+    ],
+    "pretrained": [
+     155
+    ],
+    "transformer": [
+     156
+    ],
+    "models.": [
+     157
+    ],
+    "Furthermore,": [
+     158,
+     187
+    ],
+    "increase": [
+     161
+    ],
+    "performance": [
+     163
+    ],
+    "For": [
+     168
+    ],
+    "instance,": [
+     169
+    ],
+    "observe": [
+     171
+    ],
+    "up": [
+     172,
+     196
+    ],
+    "2%": [
+     174
+    ],
+    "higher": [
+     175
+    ],
+    "accuracy": [
+     176
+    ],
+    "on": [
+     177
+    ],
+    "ImageNet": [
+     178
+    ],
+    "compared": [
+     179
+    ],
+    "isoFLOP": [
+     184
+    ],
+    "ViT": [
+     185
+    ],
+    "baselines.": [
+     186
+    ],
+    "improves": [
+     189
+    ],
+    "convergence,": [
+     193
+    ],
+    "leading": [
+     194
+    ],
+    "2x": [
+     198
+    ],
+    "faster": [
+     199
+    ],
+    "transfer": [
+     200
+    ],
+    "learning.": [
+     201
+    ]
+   },
+   "cited_by_count": 8,
+   "locations": [
+    {
+     "id": "pmh:oai:arXiv.org:2412.20875",
+     "doi": "https://doi.org/10.48550/arxiv.2412.20875",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2412.20875",
+     "pdf_url": "https://arxiv.org/pdf/2412.20875",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "public-domain",
+     "license_id": "https://openalex.org/licenses/public-domain",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    }
+   ],
+   "is_retracted": false
+  },
+  {
+   "title": "Attention Is All You Need For Blind Room Volume Estimation",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5120218292",
+      "display_name": "Chunxi Wang"
+     },
+     "raw_author_name": "Chunxi Wang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5000601742",
+      "display_name": "Maoshen Jia"
+     },
+     "raw_author_name": "Maoshen Jia"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5022034782",
+      "display_name": "Meiran Li"
+     },
+     "raw_author_name": "Meiran Li"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5070475244",
+      "display_name": "Changchun Bao"
+     },
+     "raw_author_name": "Changchun Bao"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": null,
+      "display_name": "Wenyu Jin"
+     },
+     "raw_author_name": "Wenyu Jin"
+    }
+   ],
+   "abstract_inverted_index": {
+    "In": [
+     0
+    ],
+    "recent": [
+     1,
+     78
+    ],
+    "years,": [
+     2
+    ],
+    "dynamic": [
+     3
+    ],
+    "parameterization": [
+     4
+    ],
+    "of": [
+     5,
+     15,
+     19,
+     35,
+     80,
+     105,
+     159,
+     167
+    ],
+    "acoustic": [
+     6,
+     60
+    ],
+    "environments": [
+     7
+    ],
+    "has": [
+     8
+    ],
+    "raised": [
+     9
+    ],
+    "increasing": [
+     10
+    ],
+    "attention": [
+     11
+    ],
+    "in": [
+     12,
+     29
+    ],
+    "the": [
+     13,
+     20,
+     25,
+     40,
+     53,
+     77,
+     103,
+     107,
+     115,
+     131,
+     135,
+     148,
+     165
+    ],
+    "field": [
+     14
+    ],
+    "audio": [
+     16,
+     71
+    ],
+    "processing.": [
+     17
+    ],
+    "One": [
+     18
+    ],
+    "key": [
+     21
+    ],
+    "parameters": [
+     22
+    ],
+    "that": [
+     23,
+     147
+    ],
+    "characterize": [
+     24
+    ],
+    "local": [
+     26
+    ],
+    "room": [
+     27,
+     42,
+     59,
+     93
+    ],
+    "acoustics": [
+     28,
+     161
+    ],
+    "isolation": [
+     30
+    ],
+    "from": [
+     31,
+     70
+    ],
+    "orientation": [
+     32
+    ],
+    "and": [
+     33,
+     37,
+     114,
+     124,
+     171
+    ],
+    "directivity": [
+     34
+    ],
+    "sources": [
+     36
+    ],
+    "receivers": [
+     38
+    ],
+    "is": [
+     39,
+     141
+    ],
+    "geometric": [
+     41
+    ],
+    "volume.": [
+     43
+    ],
+    "Convolutional": [
+     44
+    ],
+    "neural": [
+     45
+    ],
+    "networks": [
+     46
+    ],
+    "(CNNs)": [
+     47
+    ],
+    "have": [
+     48
+    ],
+    "been": [
+     49
+    ],
+    "widely": [
+     50
+    ],
+    "selected": [
+     51
+    ],
+    "as": [
+     52,
+     127
+    ],
+    "main": [
+     54
+    ],
+    "models": [
+     55,
+     154
+    ],
+    "for": [
+     56,
+     111
+    ],
+    "conducting": [
+     57
+    ],
+    "blind": [
+     58
+    ],
+    "parameter": [
+     61
+    ],
+    "estimation,": [
+     62
+    ],
+    "which": [
+     63
+    ],
+    "aims": [
+     64
+    ],
+    "to": [
+     65,
+     73,
+     90
+    ],
+    "learn": [
+     66
+    ],
+    "a": [
+     67,
+     86,
+     156,
+     168
+    ],
+    "direct": [
+     68
+    ],
+    "mapping": [
+     69
+    ],
+    "spectrograms": [
+     72,
+     126
+    ],
+    "corresponding": [
+     74
+    ],
+    "labels.": [
+     75
+    ],
+    "With": [
+     76
+    ],
+    "trend": [
+     79
+    ],
+    "self-attention": [
+     81
+    ],
+    "mechanisms,": [
+     82
+    ],
+    "this": [
+     83,
+     112
+    ],
+    "paper": [
+     84
+    ],
+    "introduces": [
+     85
+    ],
+    "purely": [
+     87
+    ],
+    "attention-based": [
+     88
+    ],
+    "model": [
+     89,
+     132,
+     150
+    ],
+    "blindly": [
+     91
+    ],
+    "estimate": [
+     92
+    ],
+    "volumes": [
+     94
+    ],
+    "based": [
+     95
+    ],
+    "on": [
+     96,
+     109
+    ],
+    "single-channel": [
+     97
+    ],
+    "noisy": [
+     98
+    ],
+    "speech": [
+     99
+    ],
+    "signals.": [
+     100
+    ],
+    "We": [
+     101
+    ],
+    "demonstrate": [
+     102,
+     146
+    ],
+    "feasibility": [
+     104
+    ],
+    "eliminating": [
+     106
+    ],
+    "reliance": [
+     108
+    ],
+    "CNNs": [
+     110
+    ],
+    "task": [
+     113
+    ],
+    "proposed": [
+     116,
+     149
+    ],
+    "Transformer": [
+     117
+    ],
+    "architecture": [
+     118
+    ],
+    "takes": [
+     119
+    ],
+    "Gammatone": [
+     120
+    ],
+    "magnitude": [
+     121
+    ],
+    "spectral": [
+     122
+    ],
+    "coefficients": [
+     123
+    ],
+    "phase": [
+     125
+    ],
+    "inputs.": [
+     128
+    ],
+    "To": [
+     129
+    ],
+    "enhance": [
+     130
+    ],
+    "performance": [
+     133
+    ],
+    "given": [
+     134
+    ],
+    "task-specific": [
+     136
+    ],
+    "dataset,": [
+     137
+    ],
+    "cross-modality": [
+     138
+    ],
+    "transfer": [
+     139
+    ],
+    "learning": [
+     140
+    ],
+    "also": [
+     142
+    ],
+    "applied.": [
+     143
+    ],
+    "Experimental": [
+     144
+    ],
+    "results": [
+     145
+    ],
+    "outperforms": [
+     151
+    ],
+    "traditional": [
+     152
+    ],
+    "CNN": [
+     153
+    ],
+    "across": [
+     155
+    ],
+    "wide": [
+     157
+    ],
+    "range": [
+     158
+    ],
+    "real-world": [
+     160
+    ],
+    "spaces,": [
+     162
+    ],
+    "especially": [
+     163
+    ],
+    "with": [
+     164
+    ],
+    "help": [
+     166
+    ],
+    "dedicated": [
+     169
+    ],
+    "pretraining": [
+     170
+    ],
+    "data": [
+     172
+    ],
+    "augmentation": [
+     173
+    ],
+    "schemes.": [
+     174
+    ]
+   },
+   "cited_by_count": 11,
+   "locations": [
+    {
+     "id": "doi:10.1109/icassp48485.2024.10447723",
+     "doi": "https://doi.org/10.1109/icassp48485.2024.10447723",
+     "is_oa": false,
+     "landing_page_url": "https://doi.org/10.1109/icassp48485.2024.10447723",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4363607879",
+      "display_name": "IEEE International Conference on Acoustics Speech and Signal Processing",
+      "issn_l": "1520-6149",
+      "issn": [
+       "1520-6149",
+       "2379-190X"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "jufo-2",
+       "norway-1"
+      ],
+      "host_organization": "https://openalex.org/P4310319808",
+      "host_organization_name": "Institute of Electrical and Electronics Engineers",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310319808"
+      ],
+      "host_organization_lineage_names": [
+       "Institute of Electrical and Electronics Engineers"
+      ],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+     "raw_type": "proceedings-article"
+    },
+    {
+     "id": "pmh:oai:arXiv.org:2309.13504",
+     "doi": "https://doi.org/10.48550/arxiv.2309.13504",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2309.13504",
+     "pdf_url": "https://arxiv.org/pdf/2309.13504",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    }
+   ],
+   "is_retracted": false
+  }
+ ],
+ "group_by": []
+}

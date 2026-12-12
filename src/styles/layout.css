@@ -247,3 +247,40 @@ footer {
   color: var(--silt);
   font-size: 0.875rem;
 }
+
+#result-count {
+  margin-block-end: 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin-block: -0.75rem 1rem;
+  color: var(--silt);
+}
+
+[aria-busy="true"] .papers {
+  opacity: 0.6;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.pages[hidden] {
+  display: none;
+}
+
+.pages a {
+  padding-block: 0.5rem;
+  font-weight: 650;
+}
+
+.strip-summary {
+  min-block-size: 1.5rem;
+}
