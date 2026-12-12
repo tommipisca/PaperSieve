@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { abstractPageUrl, parseArxivId, pdfUrl, postedFromId } from "./paper.ts";
+import { abstractPageUrl, isPaper, parseArxivId, pdfUrl, postedFromId } from "./paper.ts";
 
 describe("parseArxivId", () => {
   it.each([
@@ -31,4 +31,39 @@ describe("postedFromId", () => {
 it("links to arXiv by ID", () => {
   expect(abstractPageUrl("hep-th/9901001")).toBe("https://arxiv.org/abs/hep-th/9901001");
   expect(pdfUrl("1706.03762")).toBe("https://arxiv.org/pdf/1706.03762");
+});
+
+describe("isPaper", () => {
+  const paper = {
+    arxivId: "1706.03762",
+    title: "Attention Is All You Need",
+    authors: ["Ashish Vaswani"],
+    abstract: null,
+    posted: { year: 2017, month: 6 },
+    citations: 3,
+    retracted: false,
+  };
+
+  it("accepts a paper read back from storage", () => {
+    expect(isPaper(JSON.parse(JSON.stringify(paper)))).toBe(true);
+    expect(isPaper({ ...paper, abstract: "Text" })).toBe(true);
+  });
+
+  it.each([
+    [{ arxivId: "javascript:alert(1)" }],
+    [{ title: 1 }],
+    [{ authors: "Ashish Vaswani" }],
+    [{ authors: [null] }],
+    [{ abstract: 5 }],
+    [{ posted: null }],
+    [{ posted: { year: "2017", month: 6 } }],
+    [{ citations: "3" }],
+    [{ retracted: undefined }],
+  ])("rejects a paper with %j", (damage) => {
+    expect(isPaper({ ...paper, ...damage })).toBe(false);
+  });
+
+  it.each([null, "paper", []])("rejects %j", (value) => {
+    expect(isPaper(value)).toBe(false);
+  });
 });

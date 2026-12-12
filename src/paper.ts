@@ -1,3 +1,5 @@
+import { isRecord } from "./guards.ts";
+
 export interface Paper {
   /** Without a version, such as "1706.03762" or "hep-th/9901001". */
   arxivId: string;
@@ -40,4 +42,21 @@ export function abstractPageUrl(arxivId: string): string {
 
 export function pdfUrl(arxivId: string): string {
   return `https://arxiv.org/pdf/${arxivId}`;
+}
+
+/** Checks a value read back from browser storage, which anything could have changed. */
+export function isPaper(value: unknown): value is Paper {
+  return (
+    isRecord(value) &&
+    isArxivId(value.arxivId) &&
+    typeof value.title === "string" &&
+    Array.isArray(value.authors) &&
+    value.authors.every((author) => typeof author === "string") &&
+    (value.abstract === null || typeof value.abstract === "string") &&
+    isRecord(value.posted) &&
+    typeof value.posted.year === "number" &&
+    typeof value.posted.month === "number" &&
+    typeof value.citations === "number" &&
+    typeof value.retracted === "boolean"
+  );
 }

@@ -1,3 +1,4 @@
+import { isRecord } from "../guards.ts";
 import { parseArxivId, postedFromId, type Paper } from "../paper.ts";
 
 export interface SearchResult {
@@ -103,10 +104,6 @@ function cleanText(value: unknown): string {
     })
     .replace(/\s+/g, " ")
     .trim();
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function asArray(value: unknown): unknown[] {
