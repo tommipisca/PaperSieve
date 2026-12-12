@@ -7,14 +7,23 @@ export interface PaperItemOptions {
   /** Its words are highlighted in the title and the abstract. */
   query: string;
   actions: readonly HTMLElement[];
+  /** One level below the heading that introduces the list. */
+  heading?: "h2" | "h3";
 }
 
-export function createPaperItem(paper: Paper, { query, actions }: PaperItemOptions): HTMLLIElement {
+export function createPaperItem(
+  paper: Paper,
+  { query, actions, heading = "h3" }: PaperItemOptions,
+): HTMLLIElement {
   const facts = `${formatPosted(paper.posted)}, ${formatCitations(paper.citations)}`;
   return h(
     "li",
-    { class: "paper", "data-arxiv-id": paper.arxivId },
-    h("h3", {}, h("a", { href: abstractPageUrl(paper.arxivId) }, ...highlight(paper.title, query))),
+    { class: "paper" },
+    h(
+      heading,
+      { class: "paper-title" },
+      h("a", { href: abstractPageUrl(paper.arxivId) }, ...highlight(paper.title, query)),
+    ),
     h("p", { class: "authors" }, formatAuthors(paper.authors)),
     h(
       "p",
@@ -30,6 +39,17 @@ export function createPaperItem(paper: Paper, { query, actions }: PaperItemOptio
       h("a", { href: pdfUrl(paper.arxivId), "aria-label": `PDF: ${paper.title}` }, "PDF"),
     ),
   );
+}
+
+/** The label starts with the visible text, so voice control users can say what they see. */
+export function createPaperButton(
+  action: string,
+  paper: Paper,
+  onClick: () => void,
+): HTMLButtonElement {
+  const button = h("button", { type: "button", "aria-label": `${action}: ${paper.title}` }, action);
+  button.addEventListener("click", onClick);
+  return button;
 }
 
 function highlight(text: string, query: string): (Node | string)[] {

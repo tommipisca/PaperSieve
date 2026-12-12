@@ -3,7 +3,7 @@
   border-block-start: 1px solid var(--rule);
 }
 
-.paper h3 {
+.paper-title {
   max-inline-size: 46rem;
   font-size: 1.375rem;
   font-weight: 650;
@@ -12,11 +12,11 @@
   text-wrap: pretty;
 }
 
-.paper h3 a {
+.paper-title a {
   text-decoration: none;
 }
 
-.paper h3 a:hover {
+.paper-title a:hover {
   text-decoration: underline;
 }
 

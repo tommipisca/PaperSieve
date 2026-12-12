@@ -399,3 +399,33 @@ search {
   object-fit: cover;
   object-position: 0 0;
 }
+
+/* Kept papers */
+
+[data-view="kept"] {
+  h1 {
+    margin-block: 0.75rem 0.5rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .papers > :first-child {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+}
+
+.kept-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block-end: 0.5rem;
+}
+
+.water button:not(.go) {
+  border-color: var(--on-water);
+}

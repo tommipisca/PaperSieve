@@ -2,7 +2,7 @@ import type { Paper } from "../paper.ts";
 import type { Sieve, Verdict } from "../sieve/sieve.ts";
 import { announce } from "./announce.ts";
 import { h } from "./dom.ts";
-import { createPaperItem } from "./paper-item.ts";
+import { createPaperButton, createPaperItem } from "./paper-item.ts";
 
 export interface JudgedList {
   render(papers: readonly Paper[], query: string): void;
@@ -28,7 +28,7 @@ export function createJudgedList(list: HTMLOListElement, sieve: Sieve): JudgedLi
   function createRow(paper: Paper): Row {
     const verdict = sieve.verdict(paper.arxivId);
     if (verdict === "let-go") {
-      const undo = createButton("Undo", paper, () => {
+      const undo = createPaperButton("Undo", paper, () => {
         sieve.undoLetGo(paper.arxivId);
         announce(`Restored: ${paper.title}`);
       });
@@ -36,7 +36,7 @@ export function createJudgedList(list: HTMLOListElement, sieve: Sieve): JudgedLi
       return { paper, verdict, item, mainButton: undo, keepButton: null };
     }
 
-    const keep = createButton("Keep", paper, () => {
+    const keep = createPaperButton("Keep", paper, () => {
       if (sieve.verdict(paper.arxivId) === "kept") {
         sieve.remove(paper.arxivId);
         announce(`Removed: ${paper.title}`);
@@ -47,7 +47,7 @@ export function createJudgedList(list: HTMLOListElement, sieve: Sieve): JudgedLi
     });
     keep.classList.add("keep");
     keep.ariaPressed = String(verdict === "kept");
-    const letGo = createButton("Let go", paper, () => {
+    const letGo = createPaperButton("Let go", paper, () => {
       sieve.letGo(paper.arxivId);
       announce(`Let go: ${paper.title}`);
     });
@@ -85,11 +85,4 @@ export function createJudgedList(list: HTMLOListElement, sieve: Sieve): JudgedLi
 
 function createLetGoItem(paper: Paper, undo: HTMLButtonElement): HTMLLIElement {
   return h("li", { class: "let-go" }, h("p", {}, `Let go: ${paper.title}`), undo);
-}
-
-/** The label starts with the visible text, so voice control users can say what they see. */
-export function createButton(action: string, paper: Paper, onClick: () => void): HTMLButtonElement {
-  const button = h("button", { type: "button", "aria-label": `${action}: ${paper.title}` }, action);
-  button.addEventListener("click", onClick);
-  return button;
 }
