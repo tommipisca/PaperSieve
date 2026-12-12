@@ -278,6 +278,14 @@ document.addEventListener("click", (event) => {
   go(readSearch(new URL(link.href).searchParams), { moveFocus: true });
 });
 
+// Firefox leaves a focused control where it is when only part of it shows, even if the sticky sieve
+// covers the rest. Keyboard only: scrolling under a pressed mouse button would lose the click.
+results.addEventListener("focusin", ({ target }) => {
+  if (target instanceof Element && target.matches(":focus-visible")) {
+    target.scrollIntoView({ block: "nearest" });
+  }
+});
+
 window.addEventListener("popstate", () => {
   void show(searchInAddress(), { moveFocus: false });
 });

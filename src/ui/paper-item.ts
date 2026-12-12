@@ -48,7 +48,11 @@ export function createPaperButton(
   onClick: () => void,
 ): HTMLButtonElement {
   const button = h("button", { type: "button", "aria-label": `${action}: ${paper.title}` }, action);
-  button.addEventListener("click", onClick);
+  button.addEventListener("click", () => {
+    // Safari leaves focus behind on a click, and the next focus depends on this one.
+    button.focus();
+    onClick();
+  });
   return button;
 }
 

@@ -186,6 +186,31 @@ search {
   background: transparent;
 }
 
+/* Forced colors drop backgrounds: fill the hole with its border instead. */
+@media (forced-colors: active) {
+  .hole:not([data-state="let-go"]) {
+    border-width: 5px;
+  }
+
+  .hole[data-state="kept"] {
+    border-width: 8px;
+    border-color: Highlight;
+  }
+}
+
+/* A message has no papers to show in the sieve. */
+[data-view="results"] .holes:empty {
+  display: none;
+}
+
+[data-view="results"] .strip:has(.holes:empty):has(.strip-summary:empty) {
+  padding-block: 0;
+}
+
+[data-view="results"] .strip-summary:empty {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hole {
     transition:
@@ -463,12 +488,14 @@ search {
 
 .key-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-block: 0.3rem 0.4rem;
 }
 
 .key-row input {
-  flex: 1;
+  flex: 1 1 10rem;
+  min-inline-size: 0;
 }
 
 .hint {

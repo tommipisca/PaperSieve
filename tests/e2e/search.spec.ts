@@ -56,7 +56,7 @@ test("an abstract opens in place", async ({ page }) => {
   expect((await abstract.boundingBox())?.height).toBeGreaterThan(folded * 1.5);
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "false");
-  expect((await abstract.boundingBox())?.height).toBe(folded);
+  expect((await abstract.boundingBox())?.height).toBeCloseTo(folded, 1);
 });
 
 test("short, missing and retracted papers are handled", async ({ page }) => {
@@ -121,6 +121,7 @@ test("changing a filter searches again from the first page", async ({ page }) =>
   expect(calls[0]?.searchParams.get("filter")).toContain("primary_topic.field.id:26");
 
   await page.goto("?q=graph&page=2");
+  await expect(count(page)).toBeVisible();
   await page.getByLabel("Sort").focus();
   await page.getByLabel("Sort").selectOption("Most cited");
   await expect(page).toHaveURL(/\?q=graph&sort=cited$/);

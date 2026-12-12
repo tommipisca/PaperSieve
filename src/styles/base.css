@@ -19,6 +19,9 @@ ol {
 }
 
 html {
+  /* Always there, so that the page does not jump sideways between home and results. WebKit on
+     Windows also crashes when a scroll bar appears during a view transition. */
+  overflow-y: scroll;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
