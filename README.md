@@ -1,90 +1,84 @@
 # PaperSieve
 
-PaperSieve is a small open-source web app for searching academic papers on [arXiv](https://arxiv.org) and saving the interesting ones to a favorites list. It started as a personal project to learn Flask and public APIs, built to be useful to students and researchers who want to keep track of the scientific literature without too much fuss.
+Search arXiv papers, keep the ones worth reading and let the rest go.
 
-## Features (v1)
+**[Open PaperSieve](https://tommipisca.github.io/PaperSieve/)**
 
-- Search across all arXiv categories by keyword, author, and/or category
-- Sort by relevance or date
-- Paginated results
-- Save favorite papers (no account required: favorites are tied to the browser session)
-- Dedicated page to review and remove saved favorites
-- Saving/removing a favorite updates the page instantly, without a full reload (progressive enhancement: it still works with JavaScript disabled, just with a normal page reload instead)
-- Export favorites as a BibTeX (`.bib`) file, ready to import into Zotero, Mendeley, or a LaTeX bibliography
+![Search results for "attention is all you need": two papers are kept, one is let go, and a row of dots shows the state of each result](docs/screenshot.png)
 
-## Tech stack
+## How it works
 
-- Python 3 + [Flask](https://flask.palletsprojects.com/)
-- [Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/) + SQLite for persisting favorites
-- [feedparser](https://pypi.org/project/feedparser/) to parse the Atom responses from the [arXiv API](https://info.arxiv.org/help/api/index.html)
-- Plain HTML/CSS on the frontend (Jinja2 templates)
+1. **Search** by keyword, author or both, and narrow the results to one field.
+2. **Judge** each paper from its abstract, with the words you searched for highlighted. **Keep** puts it in your list; **Let go** folds it away, and it stays folded in later searches until you press **Undo**.
+3. **Export** what you kept as a `.bib` file for Zotero, Mendeley or LaTeX.
 
-## Local setup
+The row of dots is the sieve: one dot for each paper on the page. Gold dots are kept, empty ones are let go, and white ones are still to judge.
+
+A search is an ordinary address, so you can bookmark it, share it or go back to it.
+
+## Your data
+
+- Kept and let go papers are stored in your browser only. There is no account and no server behind PaperSieve. Browsers may clear this storage over time, so export your list to keep a copy.
+- Your searches go directly from your browser to [OpenAlex](https://openalex.org), which finds the papers. No other site is contacted until you follow a link.
+
+## Limits
+
+- OpenAlex gives each network address about 100 free searches a day. When they run out, PaperSieve says when they return and links to the same search on arXiv. You can also add your own OpenAlex key: it stays in your browser and is sent only to OpenAlex.
+- The newest papers can take a while to reach OpenAlex, and some have no abstract there.
+- PaperSieve shows up to 10,000 results for each search.
+
+## Development
+
+You need [Node.js](https://nodejs.org) 24.15 or later.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/PaperSieve.git
+git clone https://github.com/tommipisca/PaperSieve.git
 cd PaperSieve
-
-# 2. Create and activate a virtual environment
-python -m venv .venv
-source .venv/bin/activate      # on Windows: .venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the app locally
-python run.py
+npm install
+npm run dev
 ```
 
-The app will be available at `http://127.0.0.1:5000`.
+| Command             | What it does                                                           |
+| ------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`       | Starts a local server that reloads on every change                     |
+| `npm run check`     | Checks formatting, lint and types, runs the unit tests and builds      |
+| `npm run test:e2e`  | Tests the built site in Chromium, Firefox and WebKit                   |
+| `npm run check:api` | Runs one real search, to check that OpenAlex still answers as expected |
 
-On first run, a SQLite database is automatically created at `instance/papersieve.sqlite` (this folder is excluded from git).
+Before the first `npm run test:e2e`, download the browsers with `npx playwright install`.
 
-## Run with Docker
+### Architecture
 
-The same setup in one command, with no virtual environment to manage (needs [Docker](https://docs.docker.com/get-docker/) with Compose):
+PaperSieve is a static site written in TypeScript, with no framework. Vite builds two pages: `index.html` for searching and `kept.html` for the kept papers.
 
-```bash
-docker compose up --build    # start on http://localhost:5000
-docker compose down -v       # stop, and delete the favorites database
-```
+| Path             | Contents                                                             |
+| ---------------- | -------------------------------------------------------------------- |
+| `src/search/`    | What a search is, and how it is read from and written to the address |
+| `src/openalex/`  | Requests to OpenAlex, its responses, its errors and the personal key |
+| `src/sieve/`     | Kept and let go papers, saved in the browser and shared between tabs |
+| `src/bibtex/`    | The `.bib` export                                                    |
+| `src/highlight/` | Which words of a text match the search                               |
+| `src/ui/`        | Everything that touches the page                                     |
+| `tests/e2e/`     | Browser tests, run against recorded OpenAlex responses               |
 
-The code under `app/` is mounted into the container, so edits reload the server without a rebuild; rebuild with `--build` only after changing `requirements.txt`. Favorites are stored in a Docker volume, separate from a local `instance/` folder.
+Only `src/ui/` touches the page, so the rest is tested without a browser. Text from OpenAlex always enters the page as text, never as HTML, and a content security policy blocks every connection except the one to OpenAlex.
 
-For a deployment, `docker build -t papersieve .` produces an image served by [gunicorn](https://gunicorn.org/) instead of Flask's development server. Give it a private `SECRET_KEY` (session cookies are signed with it) and a volume for the database:
+Every push is checked by [a workflow](.github/workflows/site.yml), which also publishes `main` to GitHub Pages.
 
-```bash
-docker run -d -p 5000:5000 -e SECRET_KEY=<a long random value> -v papersieve-data:/app/instance papersieve
-```
+### The Flask version
 
-## Project structure
-
-```
-PaperSieve/
-├── app/
-│   ├── __init__.py       # application factory
-│   ├── arxiv_client.py   # arXiv API client
-│   ├── models.py         # SQLAlchemy model for favorites
-│   ├── routes.py         # Flask routes (search, favorites)
-│   ├── templates/        # Jinja2 templates
-│   └── static/           # CSS + app.js (progressive enhancement for favorites)
-├── requirements.txt
-├── run.py                # app entry point
-└── README.md
-```
-
-## Roadmap
-
-- [ ] Advanced filters (date range, multi-field sorting)
-- [ ] Additional export formats (e.g. CSV)
-- [ ] Support for sources beyond arXiv (e.g. Semantic Scholar)
-- [ ] Optional user accounts to sync favorites across devices
+PaperSieve began as a Flask app. That version is kept under the [`v1-flask`](https://github.com/tommipisca/PaperSieve/tree/v1-flask) tag.
 
 ## Contributing
 
-This project is just getting started: issues, suggestions, and pull requests are welcome.
+Issues, suggestions and pull requests are welcome.
+
+## Credits
+
+Paper data comes from [OpenAlex](https://openalex.org), and the papers themselves are on [arXiv](https://arxiv.org). The typefaces are [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [STIX Two Text](https://github.com/stipub/stixfonts), both under the SIL Open Font License.
+
+PaperSieve is not affiliated with arXiv or OpenAlex.
 
 ## License
 
-Distributed under the [MIT license](LICENSE).
+[MIT](LICENSE)
