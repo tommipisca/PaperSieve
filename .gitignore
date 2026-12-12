@@ -1,15 +1,14 @@
-# Python
+# Dependencies and build output
+node_modules/
+dist/
+
+# Test output
+playwright-report/
+test-results/
+
+# Local leftovers from the Flask version (see the v1-flask tag)
 __pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-
-# Virtual environments
 .venv/
-venv/
-env/
-
-# Flask instance folder (contains the local SQLite database)
 instance/
 
 # Environment variables
@@ -21,7 +20,8 @@ instance/
 .DS_Store
 Thumbs.db
 
-# Claude Code / Claude configuration
+# Local tool configuration
 .claude/
 CLAUDE.md
 .mcp.json
+.superpowers/
