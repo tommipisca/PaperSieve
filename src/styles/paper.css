@@ -102,3 +102,43 @@ mark {
 .actions a {
   padding: 0.35rem 0.6rem;
 }
+
+.keep[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 650;
+}
+
+.keep[aria-pressed="true"]::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.35em;
+  block-size: 0.7em;
+  margin-inline-end: 0.55em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.08em) rotate(45deg);
+}
+
+.let-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--silt);
+}
+
+.let-go p {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.let-go button {
+  flex-shrink: 0;
+  color: var(--ink);
+}

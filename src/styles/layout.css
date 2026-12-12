@@ -1,5 +1,6 @@
 .bar,
 .intake,
+.strip,
 .sheet,
 footer {
   padding-inline: max(var(--gutter), (100% - var(--content)) / 2);
@@ -49,7 +50,7 @@ main {
 .intake {
   display: flex;
   flex-direction: column;
-  padding-block: 0.25rem 1.25rem;
+  padding-block: 0.25rem 0.9rem;
 }
 
 search {
@@ -138,22 +139,60 @@ search {
 /* The sieve: one hole per result, in the order of the list. */
 
 .strip {
-  margin-block-start: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 1.5rem;
+  padding-block: 0.6rem;
+}
+
+/* Stays in sight while judging, unless the screen is too short to spare the room. */
+@media (min-height: 30rem) {
+  [data-view="results"] .strip {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+
+  :root:has([data-view="results"]) {
+    scroll-padding-block-start: 5.5rem;
+  }
 }
 
 .holes {
+  flex: 0 1 37.5rem;
+  min-inline-size: 0;
   display: grid;
   grid-template-columns: repeat(25, minmax(0, 1.5rem));
-  align-items: center;
+  place-items: center;
   block-size: 1.25rem;
 }
 
 .hole {
-  inline-size: min(0.625rem, 85%);
+  inline-size: min(0.625rem, 70%);
   aspect-ratio: 1;
   border: 2px solid var(--on-water);
   border-radius: 50%;
   background: var(--on-water);
+}
+
+.hole[data-state="kept"] {
+  inline-size: min(1rem, 110%);
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.hole[data-state="let-go"] {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hole {
+    transition:
+      inline-size 200ms ease-out,
+      background-color 200ms ease-out,
+      border-color 200ms ease-out;
+  }
 }
 
 /* Home: the search fills the first screen and the empty sieve is its floor. */
@@ -166,7 +205,7 @@ search {
   }
 
   h1 {
-    margin-block: auto 1.5rem;
+    margin-block-end: 1.5rem;
     font-size: clamp(2.25rem, 1.4rem + 4.2vw, 4.75rem);
     font-weight: 700;
     line-height: 1.05;
@@ -185,12 +224,16 @@ search {
   }
 
   .strip {
-    margin-block: auto 2rem;
-    padding-block-start: 2rem;
+    padding-block: 1rem 2rem;
+  }
+
+  .strip-summary {
+    inline-size: 100%;
   }
 
   .holes {
     display: flex;
+    flex: 1 0 100%;
     justify-content: space-between;
     block-size: auto;
   }
@@ -229,6 +272,51 @@ search {
 
 .tray {
   display: none;
+  align-self: start;
+  position: sticky;
+  inset-block-start: 4.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--shallow);
+}
+
+.tray h2 {
+  margin-block-end: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tray ol {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tray li {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 5px solid var(--gold);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.tray li a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.tray li a:hover {
+  text-decoration: underline;
+}
+
+.tray ol + p {
+  margin-block-start: 0.75rem;
+}
+
+.tray .export {
+  margin-block-start: 1rem;
 }
 
 @media (min-width: 64rem) {
@@ -283,4 +371,31 @@ footer {
 
 .strip-summary {
   min-block-size: 1.5rem;
+}
+
+/* The water drains from the full screen to a header; the search moves with it. */
+
+.intake {
+  view-transition-name: water;
+}
+
+search {
+  view-transition-name: search;
+}
+
+.strip {
+  view-transition-name: sieve;
+}
+
+::view-transition-group(*) {
+  animation-duration: 350ms;
+}
+
+::view-transition-old(water),
+::view-transition-new(water),
+::view-transition-old(sieve),
+::view-transition-new(sieve) {
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 0 0;
 }

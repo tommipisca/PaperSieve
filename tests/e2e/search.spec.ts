@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { attention, mockOpenAlex, pageTwo, QUERY, respondWith, TITLE } from "./support.ts";
 
-const count = (page: Page) => page.getByRole("heading", { level: 2 });
+const count = (page: Page) => page.locator("#result-count");
 const paperTitles = (page: Page) => page.getByRole("heading", { level: 3 });
 const searchField = (page: Page) => page.getByLabel("Search arXiv papers");
 

@@ -12,11 +12,14 @@ import {
   writeSearch,
   type Search,
 } from "../search/search.ts";
+import { createSieve } from "../sieve/sieve.ts";
 import { openStorage } from "../storage.ts";
 import { announce } from "./announce.ts";
 import { h, need } from "./dom.ts";
 import { formatCount } from "./format.ts";
-import { createPaperItem } from "./paper-item.ts";
+import { createJudgedList } from "./judged-list.ts";
+import { renderKeptCount, renderTray } from "./kept-tray.ts";
+import { renderEmptyStrip, renderProgress, renderStrip } from "./sieve-strip.ts";
 
 const PROGRESS_DELAY_MS = 400;
 
@@ -27,8 +30,8 @@ const fieldSelect = need("#field", HTMLSelectElement);
 const sortSelect = need("#sort", HTMLSelectElement);
 const relevanceOption = need("option[value='relevance']", HTMLOptionElement, sortSelect);
 const searchError = need("#search-error", HTMLElement);
-const holes = need("#strip .holes", HTMLElement);
-const stripSummary = need("#strip .strip-summary", HTMLElement);
+const strip = need("#strip", HTMLElement);
+const tray = need("#tray", HTMLElement);
 const results = need("#results", HTMLElement);
 const resultCount = need("#result-count", HTMLElement);
 const resultsNote = need("#results-note", HTMLElement);
@@ -40,6 +43,8 @@ const client = createClient({
   cache: openStorage("sessionStorage"),
   apiKey: () => readApiKey(localStore),
 });
+const sieve = createSieve(localStore);
+const judgedList = createJudgedList(paperList, sieve);
 
 let running = new AbortController();
 
@@ -55,6 +60,7 @@ async function show(search: Search, { moveFocus }: { moveFocus: boolean }): Prom
     document.title = "PaperSieve";
     changeView("home", signal, () => {
       results.hidden = true;
+      renderEmptyStrip(strip, PAGE_SIZE);
     });
     return;
   }
@@ -62,7 +68,7 @@ async function show(search: Search, { moveFocus }: { moveFocus: boolean }): Prom
   document.title = `${search.query || search.author} - PaperSieve`;
   results.ariaBusy = "true";
   const progress = setTimeout(() => {
-    stripSummary.textContent = "Searching…";
+    renderProgress(strip, "Searching…");
     announce("Searching…");
   }, PROGRESS_DELAY_MS);
   signal.addEventListener("abort", () => {
@@ -74,8 +80,8 @@ async function show(search: Search, { moveFocus }: { moveFocus: boolean }): Prom
     // A cached answer arrives even when the search was replaced.
     if (signal.aborted) return;
     changeView("results", signal, () => {
-      finishLoading();
       renderResults(search, result);
+      finishLoading();
       if (moveFocus) resultCount.focus();
     });
     announce(formatCount(result.total));
@@ -90,19 +96,14 @@ async function show(search: Search, { moveFocus }: { moveFocus: boolean }): Prom
 
 function finishLoading(): void {
   results.ariaBusy = null;
-  stripSummary.textContent = "";
+  renderStrip(strip, judgedList.verdicts());
 }
 
 function renderResults(search: Search, { total, papers }: SearchResult): void {
   resultCount.textContent = formatCount(total);
   resultsNote.hidden = search.sort !== "newest";
   resultsNote.textContent = "Newest shows preprints without a journal version.";
-  paperList.replaceChildren(
-    ...papers.map((paper) =>
-      createPaperItem(paper, { query: cleanQuery(search.query), actions: [] }),
-    ),
-  );
-  holes.replaceChildren(...papers.map(() => h("span", { class: "hole" })));
+  judgedList.render(papers, cleanQuery(search.query));
   renderPages(search, total);
   results.hidden = false;
 }
@@ -189,7 +190,16 @@ function clearSearchError(): void {
 }
 
 fieldSelect.append(...FIELDS.map(({ id, label }) => h("option", { value: id }, label)));
-holes.append(...Array.from({ length: PAGE_SIZE }, () => h("span", { class: "hole" })));
+
+function renderVerdicts(): void {
+  judgedList.update();
+  if (document.body.dataset.view === "results") renderStrip(strip, judgedList.verdicts());
+  renderTray(tray, sieve.kept());
+  renderKeptCount(sieve.kept().length);
+}
+
+sieve.subscribe(renderVerdicts);
+renderVerdicts();
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
