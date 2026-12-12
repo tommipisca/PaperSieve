@@ -1,6 +1,6 @@
 # PaperSieve 2: static site and "sieve" redesign
 
-Status: draft, waiting for approval
+Status: approved on 2026-12-12; facts marked (added) were verified afterwards
 Date: 2026-12-12
 
 Items marked **(call)** were chosen while writing this document, not by the
@@ -83,8 +83,11 @@ Checked against the live API on 2026-12-12:
 | There are no arXiv categories such as `cs.CV` | Filter by OpenAlex field |
 | Characters such as `,` and `\|` are filter syntax | Strip them from the author before building the filter |
 
-Open question: the limit is assumed to apply per IP address, so people on one
-campus network may share it. This has not been verified.
+(added) Without a key the limit applies per IP address, so people on one campus
+network share it. A key can be sent in an `Authorization: Bearer` header, which
+keeps it out of addresses and logs. A `*` after fewer than three letters, as in
+`C*-algebras`, makes OpenAlex answer 400, so wildcard characters are replaced
+with spaces.
 
 ## Approaches considered
 
@@ -229,6 +232,7 @@ can be bookmarked and shared, and Back works.
 | Nothing typed | "Enter a keyword or an author." Focus moves to the keyword field |
 | No results | "No papers match this search. Try fewer words or another field." |
 | Daily limit reached | "You've used today's free searches. They reset at 01:00." in local time, with a link to search on arXiv and a field for a personal OpenAlex key |
+| Personal key refused (added, **call**) | "OpenAlex didn't accept your key. Check it or remove it." with the key field |
 | Offline or server error | "Couldn't reach OpenAlex. Check your connection and try again." with a Try again button |
 | Storage blocked or full | "This browser isn't saving your kept papers. Export them before you leave." |
 | JavaScript off | A `<noscript>` message with a link to arXiv's own search |
