@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#16404a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16313a" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="The arXiv papers you kept, ready to export to BibTeX." />
+    <title>Kept papers - PaperSieve</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/ui/kept-page.ts"></script>
+  </head>
+  <body data-view="kept">
+    <header class="bar water">
+      <a class="name" href="./">PaperSieve</a>
+      <a class="kept-link" href="kept.html" aria-current="page"
+        >Kept <span data-kept-count>0</span></a
+      >
+    </header>
+
+    <main>
+      <div class="intake water">
+        <h1 tabindex="-1">Kept papers</h1>
+        <div class="kept-intro" id="kept-intro"></div>
+        <noscript>
+          <p>PaperSieve needs JavaScript to show the papers you kept.</p>
+        </noscript>
+      </div>
+      <div class="sheet">
+        <div class="findings">
+          <div id="message"></div>
+          <ol class="papers" id="papers"></ol>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        PaperSieve is not affiliated with arXiv or OpenAlex.
+        <a href="https://github.com/tommipisca/PaperSieve">Source code</a>
+      </p>
+    </footer>
+    <p class="visually-hidden" id="announcer" role="status"></p>
+  </body>
+</html>

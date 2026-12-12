@@ -1,0 +1,8 @@
+docs/
+dist/
+playwright-report/
+test-results/
+tests/fixtures/
+package-lock.json
+.venv/
+.superpowers/

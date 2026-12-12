@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+
+  --water: #16404a;
+  --on-water: #ffffff;
+  --on-water-quiet: #c5d6d9;
+  --page: #ffffff;
+  --ink: #10272d;
+  --silt: #48636a;
+  --shallow: #e4ecec;
+  --rule: #d3dfe0;
+  --field-border: #5f7b82;
+  --highlight: #fbe7a1;
+  --danger: #a32a1c;
+
+  /* Gold means "kept". The Search button is the only other thing that wears it. */
+  --gold: #f2b705;
+  --on-gold: #10272d;
+
+  --interface: "Bricolage Grotesque Variable", "Trebuchet MS", sans-serif;
+  --reading: "STIX Two Text Variable", "Times New Roman", serif;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --content: 78rem;
+  --corner: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --water: #16313a;
+    --page: #0d1f24;
+    --ink: #e6eff0;
+    --silt: #9db5ba;
+    --shallow: #16313a;
+    --rule: #2b464f;
+    --field-border: #6b8a92;
+    --highlight: #5a4500;
+    --danger: #ffab9c;
+  }
+}
