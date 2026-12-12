@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--interface);
+  font-size: 1rem;
+  line-height: 1.5;
+  /* Keeps the text the same size while the web font loads. */
+  font-size-adjust: from-font;
+  overflow-wrap: break-word;
+}
+
+[hidden] {
+  display: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select {
+  min-inline-size: 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--corner);
+  background: var(--page);
+  color: var(--ink);
+}
+
+button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--corner);
+  background: transparent;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.water {
+  background: var(--water);
+  color: var(--on-water);
+}
+
+.water :focus-visible {
+  outline-color: var(--on-water);
+}
+
+/* Headings receive focus from scripts, to move screen readers along. */
+:is(h1, h2)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  button,
+  input,
+  select {
+    min-block-size: 44px;
+  }
+}

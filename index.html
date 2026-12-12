@@ -4,23 +4,105 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#16404a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16313a" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="Search arXiv papers, keep the ones worth reading and let the rest go."
     />
     <title>PaperSieve</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="/src/ui/search-page.ts"></script>
   </head>
-  <body>
+  <body data-view="home">
+    <header class="bar water">
+      <a class="name" href="./">PaperSieve</a>
+      <a class="kept-link" href="kept.html">Kept <span data-kept-count>0</span></a>
+    </header>
+
     <main>
-      <h1>Search arXiv papers</h1>
-      <noscript>
-        <p>
-          PaperSieve needs JavaScript to search. You can use
-          <a href="https://arxiv.org/search/">arXiv's own search</a> instead.
+      <div class="intake water">
+        <h1><label for="q">Search arXiv papers</label></h1>
+        <search>
+          <form id="search-form" action="./" novalidate>
+            <div class="query">
+              <input
+                type="search"
+                id="q"
+                name="q"
+                maxlength="300"
+                autocapitalize="none"
+                enterkeyhint="search"
+                aria-describedby="search-error"
+              />
+              <button class="go" type="submit">Search</button>
+            </div>
+            <p class="error" id="search-error" hidden></p>
+            <div class="filters">
+              <div class="filter">
+                <label for="author">Author</label>
+                <input
+                  type="text"
+                  id="author"
+                  name="author"
+                  maxlength="300"
+                  autocomplete="off"
+                  enterkeyhint="search"
+                />
+              </div>
+              <div class="filter">
+                <label for="field">Field</label>
+                <select id="field" name="field">
+                  <option value="">All fields</option>
+                </select>
+              </div>
+              <div class="filter filter-sort">
+                <label for="sort">Sort</label>
+                <select id="sort" name="sort">
+                  <option value="relevance">Relevance</option>
+                  <option value="cited">Most cited</option>
+                  <option value="newest">Newest</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </search>
+        <p class="examples" id="examples">
+          Try <a href="?q=graph+neural+networks">graph neural networks</a>,
+          <a href="?q=prime+gaps">prime gaps</a> or
+          <a href="?q=dark+matter+halo">dark matter halo</a>
         </p>
-      </noscript>
+        <noscript>
+          <p>
+            PaperSieve needs JavaScript to search. You can use
+            <a href="https://arxiv.org/search/">arXiv's own search</a> instead.
+          </p>
+        </noscript>
+        <div class="strip" id="strip"></div>
+      </div>
+
+      <div class="sheet">
+        <div class="findings">
+          <div id="message"></div>
+          <section id="results" aria-labelledby="result-count" hidden>
+            <h2 id="result-count" tabindex="-1"></h2>
+            <p class="note" id="results-note" hidden></p>
+            <ol class="papers" id="papers"></ol>
+            <nav class="pages" id="pages" aria-label="Result pages"></nav>
+          </section>
+        </div>
+        <aside class="tray" id="tray" aria-label="Kept papers"></aside>
+      </div>
     </main>
+
+    <footer>
+      <p>
+        Searches are sent to <a href="https://openalex.org">OpenAlex</a>. PaperSieve is not
+        affiliated with arXiv or OpenAlex.
+        <a href="https://github.com/tommipisca/PaperSieve">Source code</a>
+      </p>
+    </footer>
+    <p class="visually-hidden" id="announcer" role="status"></p>
   </body>
 </html>
